@@ -1,0 +1,163 @@
+---
+title: Developer - Your Commands
+---
+
+import { Callout, Steps, Tabs } from 'nextra/components'
+
+# Developer: Your Commands
+
+Every task follows the same order: `/evaluate`, `/plan`, `/apply`, `/validate`, then review, commit and pull request.
+
+Each command only works when the context it reads is already in the repository. Every command below starts with a **Before you run this** box. If something in the box is missing, stop and get it. Do not ask the agent to guess.
+
+```mermaid
+flowchart LR
+  E["/evaluate"] --> P["/plan"]
+  P -->|you approve| A["/apply"]
+  A --> V["/validate"]
+  V --> R["/code-review"]
+  R --> C["/commit"]
+  C --> PR["/create-pr"]
+```
+
+## The task loop
+
+### /evaluate
+
+<Callout type="info">
+  **Before you run this**
+
+  - Nexus is set up in your clone: `nexus init .` and `nexus doctor` are clean.
+  - On a new project: the tech lead's Day 0 is merged and the task lists are in `docs/dev-tasks/`.
+  - On an existing project: nothing else. A description of the change is enough.
+</Callout>
+
+```text
+/evaluate BOOK-001
+/evaluate "add an export button to the bookings page"
+/evaluate
+```
+
+With no task, it lists the tasks that are ready and asks which one.
+
+| It does | You decide | Check in the output |
+|---|---|---|
+| Reads the task, its requirements, the architecture decisions and the code it touches | Whether you understand the task well enough to continue | **Touches**: which files. **Constraints**: the rules that apply. **Risk**: what the task does not say |
+
+Ask about anything you do not follow. A question changes nothing. When you are ready, let it create the task's branch.
+
+### /plan
+
+<Callout type="info">
+  **Before you run this**
+
+  - `/evaluate` has finished for this task and you are on the task's branch.
+</Callout>
+
+| It does | You decide | Check in the output |
+|---|---|---|
+| Writes the blueprint: every file it will create or change, the tests, the blast radius and any blockers. **No code yet** | Whether the plan is right. This is the cheapest moment to correct anything | One test per acceptance criterion. No file you do not expect. Every blocker has an owner |
+
+Correct it in plain words, for example: `only free slots, do not return taken ones`. Typing `/apply` is your approval.
+
+### /apply
+
+<Callout type="info">
+  **Before you run this**
+
+  - You have read the plan and agree with every file on the list.
+</Callout>
+
+| It does | You decide | Check in the output |
+|---|---|---|
+| Builds the approved plan. The agent asks before each edit or command | Whether each edit and command is what the plan said | **APPLY COMPLETE**: what it created, what it changed, what it skipped and why |
+
+If it reaches beyond the plan, say so: `keep the change smaller, no refactoring outside the task`.
+
+<Callout type="warning">
+  **Infrastructure and data: files change, live systems never do.** The agent does not run `terraform apply`, `kubectl apply` or anything against a live database. It writes the change as files in your branch.
+</Callout>
+
+### /validate
+
+<Callout type="info">
+  **Before you run this**
+
+  - `/apply` has finished. Nothing is committed yet.
+</Callout>
+
+| It does | You decide | Check in the output |
+|---|---|---|
+| Runs the project's checks from `AGENTS.md` and verifies every acceptance criterion | Whether the task is really done | **Checks run**: each with its result. **Criteria passed**: one line per criterion. A check it could not run says **not run**, never passed |
+
+If the task stays **In Progress**, read why. A criterion it cannot check is not a pass.
+
+## Review, commit, pull request
+
+| Command | Before you run this | It does | You decide |
+|---|---|---|---|
+| `/code-review` | `/validate` has passed | A second reader checks your changes against the task, the requirements, the architecture and the project's rules. It only reports | Which findings to fix. After a fix, run `/validate` and `/code-review` again |
+| `/commit` | You have read your own diff: `git add -N . && git diff main` | Shows the commit it will make and waits for your yes | Whether the message and the files are right |
+| `/create-pr` | The commit is made | Shows the pull request it will open and waits for your yes | Whether it is ready for a human reviewer |
+| `/pr-review` | A pull request is open | Reviews a pull request against the task and the project's decisions | What to send back to the author |
+
+The four other reviews run the same way as `/code-review`, only when you ask:
+
+| Command | Use it when the change touches |
+|---|---|
+| `/database-review` | Schemas, migrations, queries |
+| `/deployment-review` | Docker, CI, deployment files |
+| `/performance-review` | Hot paths, large data, slow pages |
+| `/monitoring-review` | Logs, metrics, alerts |
+
+## When the agent stops
+
+Nexus stops and tells you instead of working around a problem. Two markers matter:
+
+| Marker | Meaning | What you do |
+|---|---|---|
+| `[BLOCKED]` | This step cannot go on until something is cleared | Read who clears it and ask that person |
+| `[ROADBLOCK]` | The step can finish, but something later will be stopped | Raise it now with the person it names |
+
+A stop is the tool working. Do not tell the agent to continue past it.
+
+## Commands you run once, or rarely
+
+<Tabs items={['Day 0 on a new project', 'Running every step yourself']}>
+  <Tabs.Tab>
+The tech lead runs Day 0 once. If that is you, see what `/scaffold` needs first:
+
+| `/scaffold` needs | Where it must be |
+|---|---|
+| Requirements | `docs/requirements/` |
+| Architecture with ADRs, and a **Choice** line for every technology | `docs/arch-docs/<app>/` |
+| The platform document | `docs/arch-docs/` |
+| Screens, only when the product has a UI | `docs/designs/<app>/` |
+
+With no Choice lines, `/scaffold` stops and asks for the decisions. For an API, a service or a worker with no UI, it needs no screens and builds an API shell on mock data. Then `/dev-tasks-planner <app>` writes one task list per epic.
+  </Tabs.Tab>
+  <Tabs.Tab>
+The developer role has every command, so on a solo project you play every role in order:
+
+```text
+/brd "the problem"
+/prd
+/architect <app>
+/scaffold
+/dev-tasks-planner <app>
+/evaluate BOOK-001
+```
+
+Then `/plan`, `/apply`, `/validate`, `/code-review`, `/commit` and `/create-pr` for each task.
+  </Tabs.Tab>
+</Tabs>
+
+## Setup commands
+
+| Command | What it does |
+|---|---|
+| `nexus init .` | Sets up this clone for the developer role. Run it once in every clone |
+| `nexus init . --tool opencode` | Sets up for OpenCode. Use `--tool codex` for Codex. Claude Code is the default |
+| `nexus doctor` | Checks the setup and tells you what to fix |
+| `nexus sync` | Brings a project's commands to your installed version. Your edits are backed up first |
+| `nexus --version` | Shows the installed version |

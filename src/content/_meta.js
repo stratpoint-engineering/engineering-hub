@@ -2,6 +2,7 @@ export default {
   index: 'Home',
   'engineering-principles': 'Engineering Principles',
   'ai-sdlc-framework': 'AI SDLC Framework',
+  roles: 'Roles',
   web: 'Web',
   mobile: 'Mobile',
   backend: 'Backend',
