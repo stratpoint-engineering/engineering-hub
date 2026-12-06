@@ -12,7 +12,8 @@
 
 - Docs are written in MDX (`.mdx`). Best Practices pages are plain Markdown (`.md`), because they are copied into projects as rule files
 - Each role has six pages under `src/content/roles/<role>/`: `start-here`, `commands`, `cheat-sheet`, `roadmap`, `training`, `done-means`
-- Each domain has `index.mdx`, `default-stacks.mdx`, `best-practices.md` and `code-review-checklist.mdx`
+- Each stack has `index.mdx`, `default-stacks.mdx`, `best-practices.md` and `code-review-checklist.mdx` under `src/content/stacks/<stack>/`
+- The menu has four numbered sections: How We Work, Your Role, Your Stack, Your Growth. Put a new page in the section an engineer would look for it
 - Use only the components the portal renders: Callout, Steps, Tabs, FileTree, Cards, code blocks and Mermaid
 - Update `public/llms.txt` when you add or remove a page
 - Keep language clear, concise, and actionable

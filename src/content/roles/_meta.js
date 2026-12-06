@@ -1,9 +1,9 @@
 export default {
-  product: 'Product',
+  developer: 'Developer',
+  'tech-lead': 'Tech Lead',
+  devops: 'DevOps',
+  data: 'Data',
   architect: 'Architect',
   designer: 'Designer',
-  'tech-lead': 'Tech Lead',
-  developer: 'Developer',
-  devops: 'DevOps',
-  data: 'Data'
+  product: 'Product'
 }
