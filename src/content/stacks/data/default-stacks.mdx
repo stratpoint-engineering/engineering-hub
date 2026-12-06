@@ -6,9 +6,9 @@ import { Callout } from 'nextra/components'
 
 # Data Default Stacks
 
-A default stack is a set of technology choices you can start from. The architect writes them into the architecture as **Choice** lines, and `/scaffold` builds Day 0 from those lines.
+A default stack is the set of technology choices we start from on a new project, so teams do not choose from zero every time.
 
-**Do this first:** pick the choices that fit your project, then write one Choice line for each in your architecture document.
+**Do this first:** check which choices fit your project. Where a row lists more than one option, the architect picks one and says why.
 
 ## Our primary stack
 
@@ -24,9 +24,9 @@ A default stack is a set of technology choices you can start from. The architect
 
 Where a row lists more than one option, the architect picks one for the project and says why.
 
-## How to write it as Choice lines
+## Using it with Nexus
 
-In the architecture document, under Technology Choices, add one heading per area with a Choice line. These are the only lines Nexus reads as the stack.
+The architect writes the choices into the architecture as **Choice** lines, and `/scaffold` builds Day 0 from those lines. In the architecture document, under Technology Choices, add one heading per area with a Choice line. These are the only lines Nexus reads as the stack.
 
 ```markdown
 ### Orchestration
@@ -48,7 +48,7 @@ Add the version to each Choice line. A dropped option is written as a prior choi
   **The client's own choices come first.** If the client requires a tool, the architect records it as prescribed and the project uses it, even when it is not in the table above.
 </Callout>
 
-## What `/scaffold` does with them
+### What `/scaffold` does with them
 
 | You give it | It builds |
 |---|---|

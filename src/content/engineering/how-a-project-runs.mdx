@@ -1,0 +1,76 @@
+---
+title: How a Project Runs
+---
+
+import { Callout, Tabs } from 'nextra/components'
+
+# How a Project Runs
+
+Every project, large or small, moves through the same life cycle. Know where you are in it, what you receive, and what you hand on.
+
+## The life cycle
+
+```mermaid
+flowchart LR
+  R["Requirements<br/>What do we build?"] --> A["Architecture<br/>How do we build it?"]
+  A --> D["Design<br/>What does it look like?"]
+  D --> B["Build<br/>Make it work"]
+  B --> T["Test<br/>Prove it works"]
+  T --> V["Review<br/>Make it good"]
+  V --> S["Release<br/>Ship it"]
+  S --> O["Operate<br/>Keep it running"]
+  O -.->|the client changes something| R
+```
+
+## What happens in each step
+
+| Step | The question it answers | What it produces | Who leads |
+|---|---|---|---|
+| Requirements | What must the product do, and for whom? | Requirements the client has agreed to | Product Owner, Business Analyst |
+| Architecture | How is it built, and on what? | The technical decisions, each with its reason | Architect |
+| Design | What does every screen look like, in every state? | The designs | Designer |
+| Build | Does it work? | Working code, one small task at a time | Tech Lead, Developers, Data and DevOps Engineers |
+| Test | Can we prove it works? | Tests that pass, and that would fail if the code were wrong | Whoever built it |
+| Review | Is it good enough to ship? | An approved pull request | A teammate |
+| Release | Is it in front of users? | A deployment through the pipeline | DevOps |
+| Operate | Is it still working? | Monitoring, alerts and fixes | The team that built it |
+
+On a small project one person does several of these. The steps stay the same.
+
+## Three habits that keep a project healthy
+
+<Tabs items={['Write it down', 'Keep it small', 'Trace it back']}>
+<Tabs.Tab>
+
+A decision that lives only in a chat or in someone's head is lost the day that person is away. Requirements, decisions and designs belong in the repository, next to the code.
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+One task, one branch, one pull request. Small changes are easier to test, easier to review and easier to undo.
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+Every task comes from a requirement. Every requirement comes from the client. If you cannot say which requirement your work serves, stop and ask.
+
+</Tabs.Tab>
+</Tabs>
+
+## What "done" means
+
+A task is done when all of these are true:
+
+- It does what the requirement says, including the empty, loading and error cases.
+- It has tests, and they pass.
+- The pipeline is green.
+- A teammate has reviewed and approved it.
+- Anything a teammate needs to know is written down.
+
+## When something changes
+
+Clients change their minds. That is normal. Record the change, update the requirement first, then update only the work it affects. Never change the code quietly and leave the requirement behind.
+
+<Callout type="info">
+  **Next:** see how we keep quality high in [Code Review and Quality](/engineering/code-review-and-quality). To see this same life cycle with an AI agent, open [The AI SDLC](/working-with-ai/the-ai-sdlc).
+</Callout>

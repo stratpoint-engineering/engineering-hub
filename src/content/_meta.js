@@ -1,7 +1,7 @@
 export default {
   index: 'Start Here',
-  'how-we-work': '1. How We Work',
-  roles: '2. Your Role',
+  engineering: '1. Engineering at Stratpoint',
+  positions: '2. Your Position',
   stacks: '3. Your Stack',
-  growth: '4. Your Growth'
+  'working-with-ai': '4. Working With AI'
 }

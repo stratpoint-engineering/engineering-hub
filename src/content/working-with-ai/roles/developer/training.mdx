@@ -1,0 +1,144 @@
+---
+title: Developer - Training
+---
+
+import { Callout, Steps, Tabs } from 'nextra/components'
+
+# Developer: Training
+
+Your training runs in the portal, on your own laptop: learning and practice labs first, then a capstone. An instructor enrolls you, and you build each part yourself.
+
+**Do this first:** ask your instructor or Engineering Manager to enroll you, then set up your machine.
+
+## How training works
+
+<Steps>
+
+### An instructor enrolls you
+
+The instructor picks your labs, your capstone, and whether you work **with AI** or **without AI**. You see only the trainings you are enrolled in.
+
+### You set up your machine
+
+Install Docker and Node.js LTS. Linux labs also need Multipass. Then install and sign in the portal's agent:
+
+```bash
+curl -fsSL https://<your-portal>/api/local-provisioner/agent/install.sh | sh
+backstage-agent login --url https://<your-portal>
+```
+
+### You run your labs from Create
+
+Open **Create** in the portal and run your lab's template. The agent builds the lab on your laptop. Each module or part is graded.
+
+### Your capstone unlocks
+
+When your instructor marks your labs done, your capstone appears in **Create**. Running it creates your private repository and your capstone lab.
+
+### You follow your progress in My training
+
+**My training** shows your labs, your capstone and your latest grade.
+
+</Steps>
+
+## Your trainings
+
+<Tabs items={['Backend', 'Web', 'Mobile']}>
+  <Tabs.Tab>
+| Order | Training | What it is |
+|---|---|---|
+| 1 | Node.js Developer Training | Learning lab. Nine modules: Git and GitHub, modern JavaScript, Node and npm, TypeScript, Express, SQL, Prisma, Zod, Jest |
+| 2 | Node.js Capstone A: Biyahe Norte Online Ticketing | Greenfield. Build a ticketing API from a client's requirements and a fixed API contract. Five days, solo |
+| 3 | Node.js Capstone B: Inherited API Rescue | Brownfield. Take over a broken ordering API, prove what is wrong and fix it |
+| Also | Kafka practice lab, then Kafka Capstone A: Sari Pay Wallet Ledger | Practice in three graded parts on a CLI, Python or Java track, then build an e-wallet ledger on Kafka |
+  </Tabs.Tab>
+  <Tabs.Tab>
+| Training | What it is |
+|---|---|
+| Next.js Internship Capstone A: ProjectFlow | For interns, without AI. Build a Kanban project management tool over 12 weeks, from a Next.js starter to a tested, deployed application |
+  </Tabs.Tab>
+  <Tabs.Tab>
+There is no mobile lab in the portal yet. The AI SDLC flow is the same for every stack, so ask your Engineering Manager which path to take.
+  </Tabs.Tab>
+</Tabs>
+
+## Two kinds of capstone
+
+| | Capstone A | Capstone B |
+|---|---|---|
+| Kind | Greenfield | Brownfield |
+| You get | A client's requirements and a fixed contract | A broken system that someone else built |
+| You do | Build it from the start with Nexus | Make it run, prove what is wrong, fix it without losing data |
+| You start with | `/architect`, then `/scaffold` | `/evaluate` |
+
+## Capstone A, step by step
+
+Capstone A is the whole AI SDLC in five days. Your instructor plays the client.
+
+<Steps>
+
+### Set up Nexus
+
+```bash
+nexus init .
+nexus doctor
+```
+
+### Read the requirements yourself
+
+They are in `docs/requirements/`. Clients' documents are never complete. When something is unclear or conflicts, ask the client. Do not let the agent quietly pick an answer for you.
+
+### Produce the architecture
+
+Run `/architect`. You need an ADR for every decision that matters, a **Choice** line for every technology, and the platform document, in `docs/arch-docs/`.
+
+### Scaffold
+
+Run `/scaffold`. It stops if a Choice line is missing. An API-only capstone has no design export.
+
+### Plan your tasks
+
+Run `/dev-tasks-planner`. Every requirement must be covered by at least one task with acceptance criteria you can test.
+
+### Build each task with EPAV
+
+`/evaluate`, `/plan`, `/apply`, `/validate`. Read what the agent proposes before you approve it. When it is wrong, correct it and log it in `CORRECTIONS.md`.
+
+### Handle the change request
+
+Midway through, the client changes their mind. It arrives as a pull request.
+
+### Export every session
+
+Save each agent session to `ai-log/`, named after the task. Your sessions are graded evidence of how you worked.
+
+</Steps>
+
+## With AI or without AI
+
+Your instructor sets the mode when you are enrolled. It stays the same for the whole training.
+
+| | With AI | Without AI |
+|---|---|---|
+| You work with | An AI agent and Nexus, EPAV for every task | Your own editor. No AI assistant |
+| Your task list | From `/dev-tasks-planner`, in `docs/dev-tasks/` | Written by hand in `TASKS.md` |
+| How you worked is graded from | Your saved sessions in `ai-log/` | Commits that start with a task ID |
+| `CORRECTIONS.md` holds | Where the agent was wrong | Your own bug log |
+
+<Callout type="info">
+  **Interns work without AI.** Cadets take their training with AI.
+</Callout>
+
+## How you are graded
+
+- A hidden grader runs acceptance tests in your own lab.
+- How you worked counts: your sessions or commits, and your `CORRECTIONS.md`.
+- In **My training** you see your score, the points per area and any hard fails.
+
+## Learning labs: build it, then teach it
+
+Learning labs follow Build-to-Teach. You get a brief with an objective and a definition of done, and no steps. You build each module and write it up as you go, for the next cohort. Your instructor reviews both.
+
+## After training
+
+Rate yourself again in the skills assessment and update your plan in **My Career**. Then use [Your Commands](/working-with-ai/roles/developer/commands) on your project.

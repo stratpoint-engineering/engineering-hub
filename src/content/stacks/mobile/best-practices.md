@@ -4,17 +4,7 @@ title: Mobile Best Practices
 
 # Mobile Best Practices
 
-These are the rules the Nexus AI reviews check on a project. This page is the rule file itself: copy it into your project and every review reads it.
-
-## Use it in your project
-
-The tech lead runs this once, right after `/scaffold`:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/stacks/mobile/best-practices.md -o knowledge/rules/stratpoint-mobile.md
-```
-
-All five Nexus reviews read every file in `knowledge/rules/`. When this page changes, run the command again and commit the result.
+These are the rules every Mobile project at Stratpoint follows. Reviewers check them on every pull request.
 
 ## Rules for every Stratpoint project
 
@@ -66,4 +56,14 @@ All five Nexus reviews read every file in `knowledge/rules/`. When this page cha
 
 ## Where these come from
 
-The rules for every project come from [Our Position on AI](/how-we-work/our-position-on-ai) and [How We Build](/how-we-work/how-we-build). The Mobile rules come from the Mobile standard in `engineering-standards/standards/mobile`. The Mobile Capability Lead owns this page: propose a new rule with a pull request.
+The rules for every project come from [Our Position on AI](/working-with-ai/our-position-on-ai) and [How We Build](/working-with-ai/how-we-build). The Mobile rules come from the Mobile standard in `engineering-standards/standards/mobile`. The Mobile Capability Lead owns this page: propose a new rule with a pull request.
+
+## Use these rules with Nexus
+
+This page is also the rule file the Nexus AI reviews read. The tech lead copies it into the project once, right after `/scaffold`:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/stacks/mobile/best-practices.md -o knowledge/rules/stratpoint-mobile.md
+```
+
+All five Nexus reviews read every file in `knowledge/rules/`. When this page changes, run the command again and commit the result.

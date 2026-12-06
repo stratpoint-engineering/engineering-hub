@@ -1,0 +1,105 @@
+---
+title: Product - Start Here
+---
+
+import { Callout, Steps, Tabs } from 'nextra/components'
+
+# Product: Start Here
+
+You decide what gets built and why. You turn meetings, notes and client documents into two documents with stable IDs: the Business Requirements Document and the Product Requirements Document. Every later step traces back to them.
+
+**Do this first:** gather the client's notes, emails or brief into one file. That is what `/brd` reads.
+
+<Callout type="info">
+  You do not need to write code or know the stack. You work in `docs/requirements/`, and Nexus asks you what is missing before it writes anything.
+</Callout>
+
+## What you produce
+
+| Document | What it holds | IDs |
+|---|---|---|
+| BRD | The problem, the goals, the business rules, the success metrics | `BR-` for rules, `MET-` for metrics |
+| PRD | User stories, requirements, acceptance criteria | `US-`, `FR-`, `NFR-`, `AC-` |
+| Change request | What the client changed, and what it affects | `CR-` |
+
+The IDs matter. The architecture, the designs, every task and every test point back to them, so anyone can see why a thing was built.
+
+## Where you fit
+
+```mermaid
+flowchart LR
+  B["/brd"] --> P["/prd"]
+  P --> A["Architect"]
+  A --> D["Designer"]
+  D --> S["Tech lead: Day 0"]
+  S --> T["Developers"]
+  T -.->|client changes something| C["/change-request"]
+  C -.-> P
+```
+
+## Set up
+
+```bash
+uv tool install nexus-dev-toolkit
+cd my-project
+nexus init . --role product
+nexus doctor
+```
+
+`--role product` gives you only your commands: `/brd`, `/prd`, `/requirements`, `/change-request`, `/commit` and `/create-pr`.
+
+## What you receive and what you hand on
+
+<Tabs items={['New product', 'Existing product']}>
+  <Tabs.Tab>
+| | |
+|---|---|
+| You receive | The client's notes, emails or brief |
+| You start with | `/brd <notes file>` |
+| You hand on | A merged BRD and PRD. The architect starts from them |
+  </Tabs.Tab>
+  <Tabs.Tab>
+| | |
+|---|---|
+| You receive | The requirements you already have: a Word file, a PDF or a wiki page |
+| You start with | `/requirements <file>`, which brings them in and keeps their IDs |
+| You hand on | Requirements in `docs/requirements/`, with new work added to the same documents |
+  </Tabs.Tab>
+</Tabs>
+
+## Your transition path
+
+<Steps>
+
+### Know the rules
+
+You own the requirements. The agent drafts and asks questions. You decide what the product must do. No client secrets or personal data go into a prompt.
+
+### Set up and run `nexus doctor`
+
+### Write one BRD with the agent
+
+Give `/brd` your notes. Answer what it asks. Read its plan before you say go.
+
+### Catch a mistake
+
+Find one place where the agent assumed something the client never said. Send it to Open Questions with an owner instead.
+
+### Write the PRD and hand it on
+
+`/prd`, then `/commit` and `/create-pr`.
+
+### Handle a change
+
+When the client changes something, run `/change-request`. The documents change first, then only the affected tasks.
+
+</Steps>
+
+## Next
+
+| If you want to | Go to |
+|---|---|
+| Train before your first real task | [Training](/working-with-ai/roles/product/training) |
+| See every command, what it needs, and a quick reference | [Your Commands](/working-with-ai/roles/product/commands) |
+| Know when the work is finished | [Done Means](/working-with-ai/roles/product/done-means) |
+| See levels and how to grow | [Career Growth](/positions/career-growth) |

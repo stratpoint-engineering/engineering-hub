@@ -1,0 +1,96 @@
+---
+title: "Nexus: How We Build"
+---
+
+import { Callout, Tabs } from 'nextra/components'
+
+# Nexus: How We Build
+
+New to this? Read [The AI SDLC](/working-with-ai/the-ai-sdlc) first.
+
+Every project follows the same flow. Each step has one role, one command, one thing it produces, and one decision a person makes. Nexus is the tool and framework that carries the flow. The agent is the AI that does the drafting.
+
+**The rule that never changes:** the agent drafts, a person decides.
+
+## The flow
+
+```mermaid
+flowchart LR
+  R["Requirements<br/>Product"] --> A["Architecture<br/>Architect"]
+  A --> D["Designs<br/>Designer"]
+  D --> S["Day 0<br/>Tech Lead"]
+  S --> T["Tasks<br/>Tech Lead"]
+  T --> B["Build<br/>Developer, DevOps, Data"]
+  B --> P["Review and merge<br/>a person"]
+  P -.->|the client changes something| C["Change request"]
+  C -.-> R
+```
+
+| Step | Role | Command | Produces | A person decides |
+|---|---|---|---|---|
+| Requirements | Product | `/brd`, `/prd`, `/requirements` | `docs/requirements/` | What the product must do |
+| Architecture | Architect | `/architect` | `docs/arch-docs/`: ADRs, Choice lines, the platform document | Every technology and platform choice |
+| Designs | Designer | `/design`, or a copied export | `docs/designs/` | What every screen looks like, in every state |
+| Day 0 | Tech Lead | `/scaffold` | A working app on mock data, Docker, CI, `AGENTS.md` | Whether the summary and the plan are right |
+| Tasks | Tech Lead | `/dev-tasks-planner` | `docs/dev-tasks/`: one list per epic | Whether each task is small and testable |
+| Build | Developer, DevOps, Data | `/evaluate`, `/plan`, `/apply`, `/validate` | A branch with one task done | Whether the plan is right, before any code |
+| Review | Everyone | `/code-review`, `/pr-review` and the other reviews | Findings | Which findings to fix |
+| Merge | A person | `/commit`, `/create-pr` | A pull request | Whether it merges |
+| Change | Any role | `/change-request` | `docs/change-requests/`, and only the affected tasks | Whether the change is what was agreed |
+
+## The four steps for every task
+
+Every task, in every role, goes through the same four steps. We call them EPAV.
+
+| Step | The agent | You |
+|---|---|---|
+| **E**valuate | Reads the task, the requirements, the decisions and the code | Make sure you understand the task |
+| **P**lan | Writes what it will change. No code yet | Read it and correct it. This is the cheapest moment to fix anything |
+| **A**pply | Builds the approved plan | Approve each edit and command |
+| **V**alidate | Runs the checks and verifies every acceptance criterion | Decide whether it is really done |
+
+## Context comes first
+
+A command only works when what it reads is already in the repository. Before you run one, check its **Before you run this** box in your role's commands page.
+
+<Tabs items={['App with a UI', 'API or service, no UI', 'Infrastructure', 'Data', 'Existing project']}>
+  <Tabs.Tab>
+| Needs | Starts with |
+|---|---|
+| Requirements, architecture with Choice lines, the platform document, and designs | `/scaffold` |
+  </Tabs.Tab>
+  <Tabs.Tab>
+| Needs | Starts with |
+|---|---|
+| Requirements, architecture with Choice lines, the platform document. No designs | `/scaffold`, which builds an API shell on mock data |
+  </Tabs.Tab>
+  <Tabs.Tab>
+| Needs | Starts with |
+|---|---|
+| The platform document and the ticket | `/evaluate` on the ticket |
+  </Tabs.Tab>
+  <Tabs.Tab>
+| Needs | Starts with |
+|---|---|
+| The question or task, a defined metric, and read access to staging or a replica | `/evaluate` |
+  </Tabs.Tab>
+  <Tabs.Tab>
+| Needs | Starts with |
+|---|---|
+| The ticket, and whatever is already in `docs/` | `/evaluate`. Never `/scaffold` |
+  </Tabs.Tab>
+</Tabs>
+
+## The rules
+
+- **The engineer owns every output**, however it was produced.
+- **A plan is approved by a person** before anything is changed.
+- **A pull request is reviewed by a person** before it merges. The AI reviews come first, not instead.
+- **Files change. Live systems never do.** The pipeline applies changes after the merge.
+- **A stop is the tool working.** When a command reports `[BLOCKED]`, ask the person it names. Do not tell the agent to continue.
+- **A gap goes back to its owner.** Requirements to Product, decisions to the Architect, screens to the Designer. Nobody fills a gap with a guess.
+- **No secrets and no personal data in a prompt.**
+
+<Callout type="info">
+  New to this? Read [The AI SDLC](/working-with-ai/the-ai-sdlc) first, then come back.
+</Callout>

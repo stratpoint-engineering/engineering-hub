@@ -11,10 +11,10 @@
 ## Content Guidelines
 
 - Docs are written in MDX (`.mdx`). Best Practices pages are plain Markdown (`.md`), because they are copied into projects as rule files
-- Each role has four pages under `src/content/roles/<role>/`: `start-here`, `training`, `commands`, `done-means`
-- Each position has a `roadmap` by career level and a technical `cheat-sheet` under `src/content/growth/<position>/`
+- Each role has four pages under `src/content/working-with-ai/roles/<role>/`: `start-here`, `training`, `commands`, `done-means`
+- Each position has a `roadmap` by career level and a technical `cheat-sheet` under `src/content/positions/<position>/`
 - Each stack has `index.mdx`, `default-stacks.mdx`, `best-practices.md` and `code-review-checklist.mdx` under `src/content/stacks/<stack>/`
-- The menu has four numbered sections: How We Work, Your Role, Your Stack, Your Growth. Put a new page in the section an engineer would look for it
+- The menu has four numbered sections: Engineering at Stratpoint, Your Position, Your Stack, Working With AI. Everything about AI, Nexus and the Nexus roles goes in Working With AI. Put a new page in the section an engineer would look for it
 - Use only the components the portal renders: Callout, Steps, Tabs, FileTree, Cards, code blocks and Mermaid
 - Update `public/llms.txt` when you add or remove a page
 - Keep language clear, concise, and actionable
