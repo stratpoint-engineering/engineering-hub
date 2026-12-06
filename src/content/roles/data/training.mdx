@@ -1,0 +1,74 @@
+---
+title: Data - Training
+---
+
+import { Callout, Steps, Tabs } from 'nextra/components'
+
+# Data: Training
+
+Your training runs in the portal, on your own laptop: learning and practice labs first, then a capstone. An instructor enrolls you, and you build each part yourself.
+
+**Do this first:** ask your instructor or Engineering Manager to enroll you, then set up your machine.
+
+## How training works
+
+<Steps>
+
+### An instructor enrolls you
+
+The instructor picks your labs, your capstone, and whether you work **with AI** or **without AI**. You see only the trainings you are enrolled in.
+
+### You set up your machine
+
+Install Docker and Node.js LTS. The Linux lab also needs Multipass. Then install and sign in the portal's agent:
+
+```bash
+curl -fsSL https://<your-portal>/api/local-provisioner/agent/install.sh | sh
+backstage-agent login --url https://<your-portal>
+```
+
+### You run your labs from Create
+
+Open **Create** in the portal and run your lab's template. The agent builds the lab on your laptop. Each module or part is graded.
+
+### Your capstone unlocks
+
+When your instructor marks your labs done, your capstone appears in **Create**.
+
+### You follow your progress in My training
+
+</Steps>
+
+## Your trainings
+
+<Tabs items={['Data engineering', 'Data analytics']}>
+  <Tabs.Tab>
+| Order | Training | What it is |
+|---|---|---|
+| 1 | Linux for Data Engineers | Learning lab on a virtual machine. Ten modules, from the command line and permissions to systemd, cron and shell scripting |
+| 2 | Python for Data Engineering | Learning lab in JupyterLab. Three modules: Python Intermediate, Python Advance, Python for Data Engineering |
+| 3 | Python Capstone A: Suki Supply Nightly Sales Report | Greenfield. Build a distributor's nightly sales pipeline from a client's requirements and a fixed data contract |
+| Also | Kafka practice lab, then Kafka Capstone A: Sari Pay Wallet Ledger | Practice in three graded parts on a CLI, Python or Java track, then build an e-wallet ledger on Kafka |
+  </Tabs.Tab>
+  <Tabs.Tab>
+There is no data analytics lab in the portal yet. Ask your Engineering Manager which path to take.
+  </Tabs.Tab>
+</Tabs>
+
+## Learning labs: build it, then teach it
+
+Learning labs follow Build-to-Teach. You build each module and write it up as you go, so the next trainee can learn from it. Your instructor grades every module and reviews your write-up before you start the next.
+
+## With AI or without AI
+
+Your instructor sets the mode when you are enrolled. With AI, you work with an agent and Nexus, EPAV for every task, and your saved sessions and `CORRECTIONS.md` are graded. Without AI, you work in your own editor and your commits are the evidence.
+
+## How you are graded
+
+- A hidden grader runs in your own lab.
+- How you worked counts: your sessions or commits, and your `CORRECTIONS.md`.
+- In **My training** you see your score, the points per area and any hard fails.
+
+<Callout type="info">
+  After training, rate yourself again in the skills assessment and update your plan in **My Career**.
+</Callout>

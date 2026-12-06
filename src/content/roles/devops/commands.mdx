@@ -1,0 +1,79 @@
+---
+title: DevOps - Your Commands
+---
+
+import { Callout } from 'nextra/components'
+
+# DevOps: Your Commands
+
+The task loop is the same as a developer's. What changes is what each step reads and what it must show you: the diff, the rollout and the rollback.
+
+```mermaid
+flowchart LR
+  A["Platform document"] --> E["/evaluate"]
+  I["Ticket or incident"] --> E
+  E --> P["/plan"]
+  P -->|you approve| AP["/apply<br/>files only"]
+  AP --> V["/validate"]
+  V --> R["/deployment-review"]
+  R --> PR["/commit and /create-pr"]
+  PR --> PL["Pipeline applies<br/>after the merge"]
+```
+
+## The platform document comes first
+
+<Callout type="info">
+  **Before you run any infrastructure command**
+
+  The platform document is in `docs/arch-docs/`. The architect writes it, one file per product. Your commands read it before anything else.
+</Callout>
+
+| It holds | What it means for you |
+|---|---|
+| One choice per area: hosting, region, source control and CI, container registry, deployment method, infrastructure as code, secrets, database and backups, networking, observability, access | Only these tools. If it says GitLab CI, the plan writes a GitLab CI file, even when another tool would be easier |
+| Whether each choice is the client's or the architect's | You can see why a choice is there. If it is wrong, tell the architect. Do not change it in the code |
+| Environments and the pipeline | Your platform tasks |
+| Open questions with an owner | A task that needs an open choice is blocked. The plan writes the question for the architect. It never picks |
+
+A file that uses a tool the document does not name is a **departure**. `/validate` stops on a departure in a file your task changed, and the deployment review reports it as critical.
+
+## The task loop
+
+| Command | Before you run this | It does | Check in the output |
+|---|---|---|---|
+| `/evaluate` | The platform document exists. You have a task ID or a ticket | Reads the platform document, then what runs where. Read-only | What is affected, and every blocker with its owner |
+| `/plan` | `/evaluate` has finished | Writes the diff, the rollout and the rollback. No change yet | You can undo it. The rollback is written, not implied |
+| `/apply` | You approved the plan | Changes files only | Nothing ran against a live system |
+| `/validate` | `/apply` has finished | Runs your repository's checks from `AGENTS.md` | Every check ran. A check it could not run says **not run** |
+
+```text
+/evaluate PLAT-001
+/evaluate "the worker restarts every few minutes"
+/plan
+/apply
+/validate
+```
+
+## Your reviews
+
+| Command | Use it for |
+|---|---|
+| `/deployment-review` | Docker, CI, Kubernetes, infrastructure code. Also the scaffold's Docker and CI on a new project |
+| `/monitoring-review` | Logs, metrics, alerts, tracing |
+| `/performance-review` | Resource use and slow paths |
+| `/database-review` | Schemas, migrations, backups |
+
+Reviews only report. You decide which findings to fix.
+
+## Blockers
+
+Every step ends with **Blockers**. Each line says who clears it and whether it was checked.
+
+| Marker | Meaning | What you do |
+|---|---|---|
+| `[BLOCKED]` | This step cannot go on until it is cleared | Ask the person it names |
+| `[ROADBLOCK]` | The step can go on, but the task cannot reach Done until it is cleared | Ask for it now |
+
+## Commit and pull request
+
+`/commit` and `/create-pr` each show what they will do and wait for your yes. The pipeline applies the change after a person merges it.

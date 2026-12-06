@@ -1,0 +1,39 @@
+---
+title: DevOps - Done Means
+---
+
+import { Callout } from 'nextra/components'
+
+# DevOps: Done Means
+
+A change is done when its checks pass, it has a written rollback, a person has reviewed it, the pipeline has applied it, and you have seen it healthy.
+
+## The two halves
+
+| The AI checks | You check |
+|---|---|
+| `/validate` ran every check in `AGENTS.md`, and none says **not run** | You read the diff, the rollout and the rollback before approving |
+| No departure from the platform document in the files you changed | Nothing was applied from your laptop or by the agent |
+| `/deployment-review` has no open critical or high finding | A human reviewer approved the pull request |
+| Every blocker is cleared or has an owner | After the merge: the pipeline ran, the sync is healthy, and you used it |
+
+## Before you open the pull request
+
+- [ ] Every check passed. None was skipped.
+- [ ] The rollback is written down and you believe it.
+- [ ] The change uses only the tools the platform document names.
+- [ ] No secret is in the code, the commit or the agent session.
+- [ ] `[ROADBLOCK]` items are raised with the person who clears them.
+
+## When it looks done and is not
+
+| What you see | What it means |
+|---|---|
+| The checks pass but nothing was verified on staging | A roadblock is still open. The task is not Done |
+| The plan uses a tool the platform document does not name | A departure. Send it back |
+| A check says **not run** | It did not happen. It is not a pass |
+| The agent says a service was not reachable and it carried on | It should have reported `[BLOCKED]` |
+
+<Callout type="info">
+  **Done means it runs.** Merged is not done. You are done when the pipeline has applied the change and you have seen it healthy.
+</Callout>

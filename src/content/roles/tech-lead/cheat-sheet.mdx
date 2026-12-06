@@ -1,0 +1,87 @@
+---
+title: Tech Lead - Cheat Sheet
+---
+
+import { Callout } from 'nextra/components'
+
+# Tech Lead: Cheat Sheet
+
+One page for Day 0, task planning and reviews.
+
+## Day 0, start to finish
+
+```text
+nexus init .                 once, in your clone
+nexus doctor                 fix every line marked with a cross
+/scaffold                    it reviews the documents and stops
+go                           it writes the blueprint and stops
+go                           it writes the code and checks it
+```
+
+Then run the app yourself before you commit:
+
+```bash
+git status
+git diff
+```
+
+```text
+/commit
+/create-pr
+/dev-tasks-planner <app>     after Day 0 is merged
+```
+
+<Callout type="warning">
+  Reply **go** between the phases of `/scaffold`. Typing `/plan` or `/apply` starts the developer's own commands instead.
+</Callout>
+
+## Before `/scaffold`: is everything merged?
+
+| Check | Where |
+|---|---|
+| Requirements | `docs/requirements/` |
+| Architecture with ADRs and a Choice line for every technology | `docs/arch-docs/<app>/` |
+| The platform document | `docs/arch-docs/` |
+| Screens, only when there is a UI | `docs/designs/<app>/` |
+| You are on the latest `main` | `git switch main && git pull` |
+
+## What a good Day 0 looks like
+
+| Good | Not good |
+|---|---|
+| The app installs and runs with one command, with no credentials | It needs a real database or a real sign-in to start |
+| Every screen answers from mock data | Empty screens or placeholder pages |
+| Sign-in is a mock that leads to the dashboard | A real auth provider is wired in |
+| Docker and CI match the platform document | A CI tool the platform document does not name |
+| `AGENTS.md` lists the project's checks | No commands section |
+
+## After a change request
+
+```text
+/dev-tasks-planner cr CR-001
+```
+
+Only the affected tasks are re-planned. Tasks that do not trace to the change stay as they are.
+
+## Reviewing a pull request
+
+```text
+/pr-review
+```
+
+| Look at | Send back when |
+|---|---|
+| The task's acceptance criteria | A criterion has no test |
+| The diff against the plan | The change is larger than the task |
+| Findings by severity | A critical or high finding is open |
+| The checks | One says not run |
+
+## Sending gaps back
+
+| The gap is in | Goes to |
+|---|---|
+| A requirement that is missing or conflicts | Product |
+| A technology choice, an endpoint shape, the platform | Architect |
+| A screen, a state, a token | Designer |
+
+Never fill a gap with a guess so the team can keep moving. A wrong guess costs more than a day of waiting.

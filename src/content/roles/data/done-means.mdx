@@ -1,0 +1,42 @@
+---
+title: Data - Done Means
+---
+
+import { Callout, Tabs } from 'nextra/components'
+
+# Data: Done Means
+
+A change is done when it is reversible, checked on staging and reviewed. An answer is done when someone else could reproduce it and it says what it means.
+
+<Tabs items={['Data analytics', 'Data engineering']}>
+  <Tabs.Tab>
+| The AI checks | You check |
+|---|---|
+| The query or notebook runs top to bottom | You agree with the definition and every assumption |
+| Run twice, same numbers | Totals reconcile with the source |
+| No join multiplies rows | The number makes sense to someone who knows the business |
+| Nulls and time zones are handled | The answer states the question, the number, the definition and the caveats |
+  </Tabs.Tab>
+  <Tabs.Tab>
+| The AI checks | You check |
+|---|---|
+| The build and tests pass on staging | You know every consumer of what changed |
+| The migration ran up and down on a scratch database | It is reversible, or there is a restore point |
+| Row counts and freshness are as expected | Nothing ran against production or a shared database |
+| `/database-review` has no open critical or high finding | A human reviewer approved the pull request |
+  </Tabs.Tab>
+</Tabs>
+
+## When it looks done and is not
+
+| What you see | What it means |
+|---|---|
+| The number looks reasonable but was run once | Run it again. The same query can give two answers when the data is still loading |
+| The total is higher than the source | A join is multiplying rows |
+| The answer has no definition | Nobody can check it or compare it next month |
+| A check says **not run** | It did not happen. It is not a pass |
+| The agent picked a definition for a term | Stop. The definition belongs to the product owner and you |
+
+<Callout type="info">
+  **You own the number.** The agent writes the query. You decide what the number means and whether it is right.
+</Callout>
