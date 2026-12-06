@@ -1,0 +1,60 @@
+---
+title: Working With Clients
+---
+
+import { Callout, Steps } from 'nextra/components'
+
+# Working With Clients
+
+The client is our partner. We tell them how we build with AI and agree on it with them at the start. Nexus is how we show that we use AI responsibly: every decision, plan and review is in the repository for them to see.
+
+**Do this at the start of every project:** walk the client through the table below.
+
+## What a client asks, and what we show them
+
+| What a client asks | What they can open in the repository |
+|---|---|
+| Did you build what we asked for? | Requirements with IDs in `docs/requirements/`, and tasks that trace back to them |
+| Who made the technical decisions? | ADRs and Choice lines in `docs/arch-docs/`, written and approved by people |
+| Did a person check the AI's work? | A plan approved before every change, AI reviews, and a human review on every pull request |
+| Can the AI touch our systems? | No. It changes files in a branch, never a live system |
+| What happens when we change our mind? | A change request records the change and what it affects |
+| What rules does the AI follow on our project? | `AGENTS.md` and `knowledge/rules/` in the repository |
+
+## At the start of a project
+
+<Steps>
+
+### Tell them how we build
+
+We build with AI agents, through a fixed workflow, with a person approving every plan and every pull request.
+
+### Agree on it together
+
+Agree what the agents may work on, which of the client's tools and rules apply, and anything they do not want an agent to see.
+
+### Write their choices down
+
+The client's own choices, such as hosting or a CI tool they require, go into the platform document as prescribed. We build exactly what it says.
+
+### Show them where to look
+
+Give them the table above and the repository.
+
+</Steps>
+
+## Handling the client's code and data
+
+- Their code and data go only into the approved agents, under the company's accounts.
+- Never into a personal account or a free tool.
+- No passwords, keys, tokens or personal data in an agent session or a saved log.
+- The agent never runs against the client's environments. It changes files, and the pipeline applies them after a person merges.
+- Mock data on Day 0. Real client data is never needed to build the first working app.
+
+## When the client changes something
+
+Use a change request. The requirement documents change first, then only the affected tasks are re-planned. The client can see what the change touched.
+
+<Callout type="info">
+  If a client asks something about our use of AI that you cannot answer, say so and bring it to your tech lead or Engineering Manager. Do not guess.
+</Callout>
