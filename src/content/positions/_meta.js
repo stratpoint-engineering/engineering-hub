@@ -1,9 +1,9 @@
 export default {
-  web: 'Web',
-  mobile: 'Mobile',
-  'data-engineering': 'Data Engineering',
-  'data-analytics': 'Data Analytics',
-  cloud: 'Cloud',
-  devops: 'DevOps',
+  web: 'Web Developer',
+  mobile: 'Mobile Developer',
+  'data-engineering': 'Data Engineer',
+  'data-analytics': 'Data Analyst',
+  cloud: 'Cloud Engineer',
+  devops: 'DevOps Engineer',
   'career-growth': 'Career Growth'
 }

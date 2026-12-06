@@ -81,6 +81,10 @@ Pages are MDX or Markdown. Each link below is the raw file.
 - [Nexus: How We Build](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/working-with-ai/how-we-build.mdx): New to this? Read The AI SDLC first.
 - [Training](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/working-with-ai/training.mdx): You learn to work with an AI agent by doing it: labs first, then a capstone, on your own laptop, through the portal.
 
+## 4. Working with AI: Nexus roles
+
+- [Nexus Roles](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/working-with-ai/roles/index.mdx): A Nexus role is the part you play on a project. It is not your position or your career level.
+
 ## 4. Working with AI: Nexus role developer
 
 - [Developer - Start Here](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/working-with-ai/roles/developer/start-here.mdx): You take one task at a time to a reviewed pull request. An AI agent drafts the work. You decide what gets built, approve the plan, check the result and put your name on it.
