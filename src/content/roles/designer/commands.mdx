@@ -1,0 +1,66 @@
+---
+title: Designer - Your Commands
+---
+
+import { Callout } from 'nextra/components'
+
+# Designer: Your Commands
+
+One command is yours, and it is optional. `/design` either reviews an export or creates screens from your design system.
+
+## /design
+
+<Callout type="info">
+  **Before you run this**
+
+  | `/design` needs | Where it must be | Written by |
+  |---|---|---|
+  | The architect's epics, merged | `docs/arch-docs/<app>/` | Architect |
+  | The requirements, to link screens to them | `docs/requirements/` | Product |
+  | Your export, or your design system | A path you give it | You |
+  | Nexus set up in your clone | `nexus init . --role designer` | You |
+
+  For a review alone, only the export is needed. Without a PRD it still reviews the frames and the tokens, and marks their requirement links unconfirmed.
+</Callout>
+
+```text
+/design careslot exports/careslot.zip
+/design careslot --system design-system/
+```
+
+| It does | You decide | Check in the output |
+|---|---|---|
+| Reviews each screen against your design guide and the requirements, or creates the screens from your tokens and components | Which findings to fix, and when the export is ready | Every screen that needs a requirement has one. Colours come from your tokens. Each screen has its states |
+
+### What the review reports
+
+| Result | Meaning | What you do |
+|---|---|---|
+| Blocked | The export cannot be used as it is, for example no frames or no tokens | Fix it and export again |
+| Needs fixes | Problems such as a colour that is not one of your tokens | Fix them when you can. The build uses the tokens, never the stray colour |
+| A requirement with no screen | A user-facing requirement has no screen | Add the screen, or note it as having no UI part |
+
+A requirement with no UI part, such as an import or a background job, goes on a **No screen** line in a note next to the frames.
+
+### Screen IDs
+
+Each screen gets an ID. The scaffold and the tasks use those IDs, so they must not shift when you add a frame later. Review the design file in the pull request to see that every screen is there.
+
+## /change-request
+
+<Callout type="info">
+  **Before you run this**
+
+  - Your screens are merged.
+  - A screen has changed, and you can state the change in a sentence.
+</Callout>
+
+```text
+/change-request CR-007 "add a waitlist state to the booking screen"
+```
+
+It records the change and names only the affected tasks.
+
+## /commit and /create-pr
+
+Each shows what it will do and waits for your yes. The tech lead's `/scaffold` builds from your merged screens.

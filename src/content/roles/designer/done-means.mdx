@@ -1,0 +1,39 @@
+---
+title: Designer - Done Means
+---
+
+import { Callout } from 'nextra/components'
+
+# Designer: Done Means
+
+A design is done when the tech lead can build Day 0 from it without asking what a screen does when it is empty, loading or broken.
+
+## The two halves
+
+| The AI checks | You check |
+|---|---|
+| Every frame uses only your tokens | The screens look and behave the way you intend |
+| Every user-facing requirement has a screen | Each screen serves the requirement it is linked to |
+| Each screen has its states | The states are real designs, not placeholders |
+| The export follows your team's design guide | You agree with the design guide, or you have raised what should change |
+
+## Before you open the pull request
+
+- [ ] Nothing in the review is marked blocked.
+- [ ] Findings you chose not to fix are noted, with the reason.
+- [ ] Every screen follows an epic from the architecture.
+- [ ] Requirements with no UI part are on a **No screen** line.
+- [ ] No real client data is on any screen.
+
+## When it looks done and is not
+
+| What you see | What it means |
+|---|---|
+| The requirements name screens but the folder has none | Day 0 stops. This is not a no-UI product |
+| A frame has a colour that is not a token | The build will not match your design |
+| A screen has only its happy state | Developers will invent the others |
+| A screen was added after the tasks were planned | Run `/change-request`, so the tasks are re-planned |
+
+<Callout type="info">
+  **You own the design.** The agent checks it against the guide and the requirements. You decide what it looks like.
+</Callout>

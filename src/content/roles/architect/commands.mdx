@@ -1,0 +1,83 @@
+---
+title: Architect - Your Commands
+---
+
+import { Callout } from 'nextra/components'
+
+# Architect: Your Commands
+
+One command does the main work. It runs in steps: it looks first, shows you a plan and stops for your approval, writes, then checks its own work against your team's guide. Nothing is written before you say go.
+
+## /architect
+
+<Callout type="info">
+  **Before you run this**
+
+  | `/architect` needs | Where it must be | Written by |
+  |---|---|---|
+  | The BRD and the PRD, merged | `docs/requirements/` | Product, with `/brd` and `/prd` |
+  | The client's constraints: hosting, tools they require, data residency | You bring them. It asks first | The client, through you |
+  | Nexus set up in your clone | `nexus init . --role architect` | You |
+</Callout>
+
+```text
+/architect careslot
+```
+
+| It does | You decide | Check in the output |
+|---|---|---|
+| Writes the architecture, one ADR file per epic, and the platform document in `docs/arch-docs/` | Every technology choice, and how the product is split into epics | Every requirement is covered by an epic. Every technology has a **Choice** line. Every open question has an owner |
+
+### The Choice line
+
+A Choice line is the decision itself, in one line, in each ADR. It is what the tech lead's `/scaffold` reads to know the stack, and what the reviews check code against.
+
+| With Choice lines | Without them |
+|---|---|
+| `/scaffold` builds Day 0 on the stack you chose | `/scaffold` stops and asks for the decisions |
+| Reviews check code against your decisions | Reviews have only general good practice to go on |
+
+### The platform document
+
+One file per product. It holds one choice per area: hosting, region and data residency, source control and CI, container registry, deployment method, infrastructure as code, secrets, database and backups, networking, observability, access and approvals.
+
+| Each choice is marked | Meaning |
+|---|---|
+| Prescribed | The client's choice, with its source |
+| Decision | Your choice, with an ADR or a rationale |
+
+DevOps builds exactly what it says and never re-decides it. An open choice is an open question with an owner, and it blocks the tasks that need it.
+
+### When `/architect` stops
+
+| It stops because | What you do |
+|---|---|
+| There is no BRD or PRD | The product owner writes them first |
+| A requirement conflicts or is missing | Ask the product owner for a change. You do not edit the requirements |
+| A constraint only the client knows | It becomes an open question with an owner |
+
+## /change-request
+
+<Callout type="info">
+  **Before you run this**
+
+  - The architecture is merged.
+  - A decision has changed, and you can state it in a sentence.
+</Callout>
+
+```text
+/change-request CR-004 "move from server-rendered pages to a separate API"
+```
+
+It updates the documents first, then names only the affected tasks, so developers are told exactly what changed.
+
+## /commit and /create-pr
+
+Each shows what it will do and waits for your yes. Designers, the tech lead and DevOps start from your merged architecture.
+
+## Blockers
+
+| Marker | Meaning |
+|---|---|
+| `[BLOCKED]` | The document cannot be written until this is cleared |
+| `[ROADBLOCK]` | The document can be written, but a later step, such as DevOps or a task, will be stopped. Ask now |

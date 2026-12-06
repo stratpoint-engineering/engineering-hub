@@ -1,0 +1,53 @@
+---
+title: Product - Training
+---
+
+import { Callout, Steps } from 'nextra/components'
+
+# Product: Training
+
+You train on CareSlot, the example clinic booking app that comes with Nexus. You start from a client's notes and finish with a merged BRD and PRD, then handle a change request.
+
+**Do this first:** open the Product owner guide on the Nexus site and follow its training.
+
+<Callout type="info">
+  There is no Product lab in the portal yet. The Nexus guide has the training and the CareSlot start pack: [nexus.coderstudio.co](https://nexus.coderstudio.co).
+</Callout>
+
+## What you will do
+
+<Steps>
+
+### Set up
+
+Install Nexus and run `nexus init . --role product` in a practice repository.
+
+### Read a worked run
+
+Read how the BRD and PRD for CareSlot were written before you type anything.
+
+### Write the BRD
+
+Run `/brd` on the client's notes. Answer its questions. Read the plan before you say go.
+
+### Write the PRD
+
+Run `/prd`. Check that every acceptance criterion can be tested.
+
+### Commit and open the pull request
+
+`/commit`, then `/create-pr`.
+
+### Handle the client's change
+
+Run `/change-request` and see which requirements and tasks it touches.
+
+</Steps>
+
+## In a team training
+
+The same work can be run as a team: a product owner, an architect, a designer, a tech lead and developers build CareSlot in one shared repository, each in their own clone with their own role. Your merged PRD is what everyone else starts from.
+
+## After training
+
+Rate yourself again in the skills assessment and update your plan in **My Career**.
