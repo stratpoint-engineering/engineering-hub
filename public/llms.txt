@@ -10,6 +10,7 @@ Pages are MDX or Markdown. Each link below is the raw file.
 
 ## 1. How we work
 
+- [The AI SDLC](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/how-we-work/the-ai-sdlc.mdx): The life cycle every engineer knows, and the one thing that changes: an agent drafts, a person decides.
 - [Our Position on AI](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/how-we-work/our-position-on-ai.mdx): Read this before your first task. It applies to every role and every project.
 - [How We Build](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/how-we-work/how-we-build.mdx): Every project follows the same flow. Each step has one role, one command, one thing it produces, and one decision a person makes. Nexus is the tool and framework that carries the flow. The agent is th
 - [Working With Clients](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/how-we-work/working-with-clients.mdx): The client is our partner. We tell them how we build with AI and agree on it with them at the start. Nexus is how we show that we use AI responsibly: every decision, plan and review is in the reposito
