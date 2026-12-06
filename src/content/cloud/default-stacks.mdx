@@ -1,0 +1,59 @@
+---
+title: Cloud Default Stacks
+---
+
+import { Callout } from 'nextra/components'
+
+# Cloud Default Stacks
+
+A default stack is a set of technology choices you can start from. The architect writes them into the architecture as **Choice** lines, and `/scaffold` builds Day 0 from those lines.
+
+**Do this first:** pick the choices that fit your project, then write one Choice line for each in your architecture document.
+
+## Our primary stack
+
+| Area | Primary stack |
+|---|---|
+| Cloud Providers | AWS (primary), GCP |
+| IaC | Terraform, AWS CDK |
+| Containers | Docker, Amazon ECS, Kubernetes (EKS) |
+| CI/CD | GitHub Actions, AWS CodePipeline |
+| Observability | CloudWatch, Datadog, Grafana |
+| Secrets | AWS Secrets Manager, Parameter Store |
+| Networking | VPC, ALB, CloudFront, Route 53 |
+
+Where a row lists more than one option, the architect picks one for the project and says why.
+
+## How to write it as Choice lines
+
+In the architecture document, under Technology Choices, add one heading per area with a Choice line. These are the only lines Nexus reads as the stack.
+
+```markdown
+### Cloud Providers
+- **Choice**: AWS (primary)
+- **Rationale**: why this fits the requirements, citing their IDs
+
+### IaC
+- **Choice**: Terraform
+- **Rationale**: why this fits the requirements, citing their IDs
+
+### Containers
+- **Choice**: Docker
+- **Rationale**: why this fits the requirements, citing their IDs
+```
+
+Add the version to each Choice line. A dropped option is written as a prior choice, never as a Choice.
+
+<Callout type="warning">
+  **The client's own choices come first.** If the client requires a tool, the architect records it as prescribed and the project uses it, even when it is not in the table above.
+</Callout>
+
+## What `/scaffold` does with them
+
+| You give it | It builds |
+|---|---|
+| Choice lines for a stack with a UI, and the designs | A working app on mock data, with Docker, CI, `AGENTS.md` and `knowledge/` |
+| Choice lines with no frontend, and no screens in the requirements | An API shell: every endpoint answers from mock data |
+| No Choice lines | Nothing. It stops and asks for the decisions |
+
+The Cloud Capability Lead owns this page. Propose a change with a pull request.

@@ -1,0 +1,59 @@
+---
+title: Data Default Stacks
+---
+
+import { Callout } from 'nextra/components'
+
+# Data Default Stacks
+
+A default stack is a set of technology choices you can start from. The architect writes them into the architecture as **Choice** lines, and `/scaffold` builds Day 0 from those lines.
+
+**Do this first:** pick the choices that fit your project, then write one Choice line for each in your architecture document.
+
+## Our primary stack
+
+| Area | Primary stack |
+|---|---|
+| Orchestration | Apache Airflow, Prefect |
+| Transformation | dbt |
+| Warehousing | BigQuery, Snowflake, Redshift |
+| Ingestion | Fivetran, custom Python pipelines |
+| Language | Python, SQL |
+| Infrastructure | Terraform, GCP / AWS |
+| Streaming | Apache Kafka, Pub/Sub |
+
+Where a row lists more than one option, the architect picks one for the project and says why.
+
+## How to write it as Choice lines
+
+In the architecture document, under Technology Choices, add one heading per area with a Choice line. These are the only lines Nexus reads as the stack.
+
+```markdown
+### Orchestration
+- **Choice**: Apache Airflow
+- **Rationale**: why this fits the requirements, citing their IDs
+
+### Transformation
+- **Choice**: dbt
+- **Rationale**: why this fits the requirements, citing their IDs
+
+### Warehousing
+- **Choice**: BigQuery
+- **Rationale**: why this fits the requirements, citing their IDs
+```
+
+Add the version to each Choice line. A dropped option is written as a prior choice, never as a Choice.
+
+<Callout type="warning">
+  **The client's own choices come first.** If the client requires a tool, the architect records it as prescribed and the project uses it, even when it is not in the table above.
+</Callout>
+
+## What `/scaffold` does with them
+
+| You give it | It builds |
+|---|---|
+| Choice lines for a stack with a UI, and the designs | A working app on mock data, with Docker, CI, `AGENTS.md` and `knowledge/` |
+| Choice lines with no frontend, and no screens in the requirements | An API shell: every endpoint answers from mock data |
+| No Choice lines | Nothing. It stops and asks for the decisions |
+
+The Data Capability Lead owns this page. Propose a change with a pull request.

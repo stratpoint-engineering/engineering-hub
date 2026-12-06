@@ -1,31 +1,66 @@
 ---
-title: Code Review Checklist
+title: AI / ML Code Review Checklist
 ---
 
-import { Callout } from 'nextra/components'
+# AI / ML Code Review Checklist
 
-# Code Review Checklist
+Use this checklist when you review a AI / ML pull request. The AI reviews check the same rules first. You are the second, human check, and you decide whether it merges.
 
-<Callout type="warning">
-  This page is pending documentation by the AI/ML capability lead. Contribute via a pull request.
-</Callout>
+## Before you read the code
 
-## General
+- [ ] The pull request holds one task.
+- [ ] Every check passed. None says not run.
+- [ ] The AI review has no open critical or high finding.
+- [ ] You understand what the task was meant to do.
 
-- [ ] _To be documented_
+## Every project
 
-## Code Quality
 
-- [ ] _To be documented_
+- [ ] One task, one branch, one pull request.
+- [ ] Commit messages follow Conventional Commits.
+- [ ] A person reads and approves the plan before any change is applied.
+- [ ] Every acceptance criterion has a test, named after it.
+- [ ] A pull request is reviewed by a person before it merges. The AI reviews come first, not instead.
+- [ ] No password, key, token or personal data in code, commits, logs or agent sessions.
+- [ ] The agent changes files in a branch. It never runs against production, a client environment or a live database.
+- [ ] A check that could not run is reported as not run. It is never counted as passed.
 
-## Security
+## Versioning
 
-- [ ] _To be documented_
 
-## Performance
+- [ ] Code is versioned in Git, data with DVC and models in MLflow.
+- [ ] Experiments are tracked.
 
-- [ ] _To be documented_
+## Code quality
 
-## Testing
 
-- [ ] _To be documented_
+- [ ] Code has type hints and documentation strings.
+- [ ] Code has unit tests and is reviewed.
+
+## Validation
+
+
+- [ ] Every model has a stated validation strategy and a held-out test set.
+- [ ] Performance metrics are reported with the method used to measure them.
+
+## Data and privacy
+
+
+- [ ] Data sources are documented and checked for privacy compliance.
+- [ ] Personal data is handled, retained and anonymised according to policy.
+
+## Fairness and transparency
+
+
+- [ ] Models are checked for bias before release.
+- [ ] Model documentation states its limitations and constraints.
+
+## Operations
+
+
+- [ ] Deployed models are monitored for performance and data drift.
+- [ ] Every deployment has a rollback.
+
+## Your decision
+
+The rules are in [AI / ML Best Practices](/ai-ml/best-practices). What the author should have checked is in [Done Means](/roles/developer/done-means). Approve only what you would be willing to maintain.

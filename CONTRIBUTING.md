@@ -10,8 +10,11 @@
 
 ## Content Guidelines
 
-- All docs are written in MDX (`.mdx`)
-- Follow the existing structure per domain: `index.mdx`, `best-practices.mdx`, `golden-path.mdx`, `onboarding.mdx`
+- Docs are written in MDX (`.mdx`). Best Practices pages are plain Markdown (`.md`), because they are copied into projects as rule files
+- Each role has six pages under `src/content/roles/<role>/`: `start-here`, `commands`, `cheat-sheet`, `roadmap`, `training`, `done-means`
+- Each domain has `index.mdx`, `default-stacks.mdx`, `best-practices.md` and `code-review-checklist.mdx`
+- Use only the components the portal renders: Callout, Steps, Tabs, FileTree, Cards, code blocks and Mermaid
+- Update `public/llms.txt` when you add or remove a page
 - Keep language clear, concise, and actionable
 - Include code examples where applicable
 
@@ -28,7 +31,7 @@
 Follow [Conventional Commits](https://www.conventionalcommits.org):
 
 ```
-feat(web): add React golden path
+feat(web): add a default stack
 fix(mobile): correct Flutter setup steps
 docs(cloud): update GCP onboarding guide
 ```

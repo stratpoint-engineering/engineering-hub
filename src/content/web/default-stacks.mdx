@@ -1,0 +1,59 @@
+---
+title: Web Default Stacks
+---
+
+import { Callout } from 'nextra/components'
+
+# Web Default Stacks
+
+A default stack is a set of technology choices you can start from. The architect writes them into the architecture as **Choice** lines, and `/scaffold` builds Day 0 from those lines.
+
+**Do this first:** pick the choices that fit your project, then write one Choice line for each in your architecture document.
+
+## Our primary stack
+
+| Area | Primary stack |
+|---|---|
+| Framework | Next.js (App Router), React 18+ |
+| Language | TypeScript |
+| Styling | Tailwind CSS |
+| State Management | Zustand / TanStack Query |
+| Testing | Vitest, React Testing Library, Playwright |
+| Build and Tooling | Turbopack, ESLint, Prettier |
+| Deployment | Vercel, AWS (via CDK) |
+
+Where a row lists more than one option, the architect picks one for the project and says why.
+
+## How to write it as Choice lines
+
+In the architecture document, under Technology Choices, add one heading per area with a Choice line. These are the only lines Nexus reads as the stack.
+
+```markdown
+### Framework
+- **Choice**: Next.js (App Router)
+- **Rationale**: why this fits the requirements, citing their IDs
+
+### Language
+- **Choice**: TypeScript
+- **Rationale**: why this fits the requirements, citing their IDs
+
+### Styling
+- **Choice**: Tailwind CSS
+- **Rationale**: why this fits the requirements, citing their IDs
+```
+
+Add the version to each Choice line. A dropped option is written as a prior choice, never as a Choice.
+
+<Callout type="warning">
+  **The client's own choices come first.** If the client requires a tool, the architect records it as prescribed and the project uses it, even when it is not in the table above.
+</Callout>
+
+## What `/scaffold` does with them
+
+| You give it | It builds |
+|---|---|
+| Choice lines for a stack with a UI, and the designs | A working app on mock data, with Docker, CI, `AGENTS.md` and `knowledge/` |
+| Choice lines with no frontend, and no screens in the requirements | An API shell: every endpoint answers from mock data |
+| No Choice lines | Nothing. It stops and asks for the decisions |
+
+The Web Capability Lead owns this page. Propose a change with a pull request.

@@ -1,7 +1,7 @@
 export default {
   index: 'Overview',
-  'golden-paths': 'Golden Paths',
+  'default-stacks': 'Default Stacks',
   'best-practices': 'Best Practices',
   'code-review-checklist': 'Code Review Checklist',
-  onboarding: 'Onboarding',
+  'golden-paths': 'Reference'
 }
