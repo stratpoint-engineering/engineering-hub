@@ -64,3 +64,62 @@ It records the change and names only the affected tasks.
 ## /commit and /create-pr
 
 Each shows what it will do and waits for your yes. The tech lead's `/scaffold` builds from your merged screens.
+
+## Quick reference
+
+Keep this part open while you work.
+
+### From export to merged screens
+
+```text
+nexus init . --role designer             once, in your clone
+/design <app> <export path>              read the findings, fix, say go
+/commit
+/create-pr                               the tech lead builds once it is merged
+```
+
+### The export checklist
+
+- [ ] One HTML frame per screen.
+- [ ] A tokens file: colour roles as CSS variables, light and dark.
+- [ ] Every screen has its empty, loading and error states.
+- [ ] Every colour in a frame is one of your tokens.
+- [ ] Every user-facing requirement has a screen.
+- [ ] Requirements with no UI part are listed on a **No screen** line.
+
+### What goes where
+
+| Folder or file | Holds |
+|---|---|
+| `docs/designs/<app>/` | Your frames, tokens and optional code export. One folder or zip per app |
+| `docs/designs/` | Your team's design guide |
+| `docs/arch-docs/<app>/` | The epics your screens follow. Read the **Epic** line of each ADR |
+| `docs/requirements/` | What each screen must do |
+
+### Token names developers expect
+
+```css
+--background
+--foreground
+--primary
+```
+
+Colour roles, not colour values. A frame that uses a raw colour instead of a role is reported, and the build uses the role.
+
+### What to say to the agent
+
+```text
+which requirement does this screen cover?
+this finding is wrong. the design guide allows it. show me the rule
+list every screen without an error state
+which screens changed since the last export?
+```
+
+### Never
+
+<Callout type="error">
+  - Never put real client data or personal data on a mock screen.
+  - Never hand over a screen without its empty, loading and error states.
+  - Never use a colour that is not a token.
+  - Never change a merged screen without `/change-request`, or the tasks will not match.
+</Callout>

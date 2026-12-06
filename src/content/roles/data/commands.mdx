@@ -71,3 +71,81 @@ Your tasks cite the metric they measure. When a change request changes a metric,
 ## Commit and pull request
 
 `/commit` and `/create-pr` each show what they will do and wait for your yes.
+
+## Quick reference
+
+Keep this part open while you work.
+
+### One task, start to finish
+
+```text
+/evaluate "the question or task"     sources, grain, definition, who is affected
+/plan                                assumptions, approach, cross-checks or rollback
+/apply                               files only, queries only read
+/validate                            checks, reconciliation, run twice
+/database-review                     for schemas, migrations and queries
+/commit
+/create-pr
+```
+
+### Setup
+
+```bash
+uv tool install nexus-dev-toolkit
+nexus init . --role data
+nexus doctor
+```
+
+### Checks Nexus writes into AGENTS.md
+
+| Your repository has | Check written |
+|---|---|
+| `dbt_project.yml` | `dbt parse` with no warehouse, and `dbt build` on staging, never production |
+| `.sqlfluff` | `uvx sqlfluff lint .` |
+| Notebooks | Every notebook runs top to bottom |
+| `pyproject.toml` with ruff, and a `tests/` folder | `uv run ruff check .` and `uv run pytest` |
+
+If `AGENTS.md` already has a **Commands** section, Nexus never touches it.
+
+### Before you trust a number
+
+<Tabs items={['Analytics', 'Engineering']}>
+<Tabs.Tab>
+
+- [ ] Run twice: same numbers.
+- [ ] Totals reconcile with the source.
+- [ ] No join multiplies rows.
+- [ ] Nulls and time zones are handled.
+- [ ] No value that cannot be right.
+- [ ] The answer states the question, the number, the definition and the caveats.
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+- [ ] You know every consumer of the table or model.
+- [ ] The change is reversible, or there is a restore point.
+- [ ] The backfill size is known.
+- [ ] The migration ran up and down on a scratch database.
+- [ ] Row counts and freshness are checked on staging.
+
+</Tabs.Tab>
+</Tabs>
+
+### What to say to the agent
+
+```text
+state every assumption before you write the query
+which time zone is this date range in?
+show me the row count before and after the join
+is this reversible? what is the restore point?
+```
+
+### Never
+
+<Callout type="error">
+  - Never read from or write to production from the agent.
+  - Never paste personal data, a password or a key into the agent.
+  - Never let the agent assume the definition of a metric.
+  - Never run a migration against a shared database from your laptop.
+  - Never report a number you have not reconciled with its source.
+</Callout>

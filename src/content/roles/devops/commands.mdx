@@ -2,7 +2,7 @@
 title: DevOps - Your Commands
 ---
 
-import { Callout } from 'nextra/components'
+import { Callout, Tabs } from 'nextra/components'
 
 # DevOps: Your Commands
 
@@ -77,3 +77,90 @@ Every step ends with **Blockers**. Each line says who clears it and whether it w
 ## Commit and pull request
 
 `/commit` and `/create-pr` each show what they will do and wait for your yes. The pipeline applies the change after a person merges it.
+
+## Quick reference
+
+Keep this part open while you work.
+
+### One change, start to finish
+
+```text
+/evaluate PLAT-001        read the platform document and what runs where
+/plan                     the diff, the rollout and the rollback
+/apply                    files only
+/validate                 your repository's checks
+/deployment-review        fix what matters, then /validate again
+/commit
+/create-pr                the pipeline applies after the merge
+```
+
+### What to read in each output
+
+| Step | Read this | Stop if |
+|---|---|---|
+| `/evaluate` | What is affected, Blockers | The platform document is missing, or a choice is still an open question |
+| `/plan` | The diff, the rollout, the rollback | There is no rollback, or it uses a tool the platform document does not name |
+| `/apply` | Files changed | Anything ran against a live system |
+| `/validate` | Each check and its result | A check says **not run**, or a departure is reported |
+
+### Setup
+
+```bash
+uv tool install nexus-dev-toolkit
+nexus init . --role devops
+nexus doctor
+```
+
+### Checks Nexus writes into AGENTS.md
+
+`nexus init . --role devops` reads your repository and writes the checks it finds. These only read or build locally. Nothing here applies or deploys.
+
+<Tabs items={['OpenTofu', 'Kubernetes', 'Helm', 'All files']}>
+  <Tabs.Tab>
+```bash
+tofu fmt -check -recursive .
+tofu -chdir=infra/tofu/envs/<env> init -backend=false -input=false
+tofu -chdir=infra/tofu/envs/<env> validate
+```
+  </Tabs.Tab>
+  <Tabs.Tab>
+```bash
+kubectl kustomize --enable-helm <dir>
+```
+  </Tabs.Tab>
+  <Tabs.Tab>
+```bash
+helm lint charts/<chart>
+```
+  </Tabs.Tab>
+  <Tabs.Tab>
+```bash
+uvx pre-commit run --all-files
+```
+  </Tabs.Tab>
+</Tabs>
+
+An existing **Commands** section in `AGENTS.md` is never touched. It is your team's.
+
+### Reading a blocker line
+
+```text
+Blockers: [BLOCKED] Production hosting is not decided (OQ-P1) - no production stage can be built - clears it: architect - checked: load_platform
+          [ROADBLOCK] read access to staging - needed to verify after the merge - clears it: platform team - ask now - not checked
+```
+
+| Part | Meaning |
+|---|---|
+| `[BLOCKED]` or `[ROADBLOCK]` | Stops this step, or stops the task from reaching Done |
+| clears it | Who to ask |
+| checked or not checked | Whether it was verified with a command |
+
+### Never
+
+<Callout type="error">
+  - Never let the agent apply, deploy or write to a live system.
+  - Never paste a secret, key or token into the agent.
+  - Never change a platform choice in the code. Tell the architect.
+  - Never approve a plan with no rollback.
+  - Never tell the agent to continue past `[BLOCKED]`.
+</Callout>

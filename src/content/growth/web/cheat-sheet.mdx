@@ -1,0 +1,173 @@
+---
+title: Web Developer Cheat Sheet
+---
+
+import { Tabs } from 'nextra/components'
+
+# Web Developer: Cheat Sheet
+
+The commands and patterns you reach for most. Every block has a Copy button.
+
+<Tabs items={['HTML and CSS', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'HTTP', 'Git']}>
+<Tabs.Tab>
+
+```css
+/* Layout */
+display: flex; gap: 1rem; align-items: center; justify-content: space-between;
+display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+
+/* Sizing and spacing */
+box-sizing: border-box;          /* width includes padding and border */
+max-width: 72ch; margin-inline: auto;
+aspect-ratio: 16 / 9;
+
+/* Responsive */
+@media (min-width: 768px) { ... }
+font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+
+/* Selectors */
+.card > h2          direct child
+.card:hover         state
+a:focus-visible     keyboard focus
+li:nth-child(odd)   every other
+:is(h1, h2, h3)     any of
+```
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+```js
+// Arrays
+items.map(x => x.id)             // transform
+items.filter(x => x.active)      // keep some
+items.find(x => x.id === id)     // first match or undefined
+items.reduce((sum, x) => sum + x.price, 0)
+items.some(x => x.done) ; items.every(x => x.done)
+[...items].sort((a, b) => a.n - b.n)   // sort a copy
+
+// Objects
+const { id, ...rest } = user     // destructure
+const next = { ...user, name }   // copy with a change
+user?.address?.city ?? 'unknown' // safe access, default
+
+// Async
+const res = await fetch(url)
+if (!res.ok) throw new Error(res.statusText)
+const data = await res.json()
+const [a, b] = await Promise.all([getA(), getB()])
+```
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+```ts
+type User = { id: string; name: string; email?: string }
+type Status = 'idle' | 'loading' | 'error'        // union
+type WithId<T> = T & { id: string }               // generic
+
+Partial<User>            // every field optional
+Pick<User, 'id' | 'name'>
+Omit<User, 'email'>
+Record<string, number>
+ReturnType<typeof fn>
+
+function isUser(x: unknown): x is User {          // type guard
+  return typeof x === 'object' && x !== null && 'id' in x
+}
+
+const value = input as const                       // literal type
+// Avoid `any`. Use `unknown` and narrow it.
+```
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+```tsx
+const [count, setCount] = useState(0)
+setCount(c => c + 1)                 // from the previous value
+
+useEffect(() => {
+  const id = setInterval(tick, 1000)
+  return () => clearInterval(id)     // clean up
+}, [tick])                           // runs when tick changes
+
+const total = useMemo(() => sum(items), [items])
+const onSave = useCallback(() => save(id), [id])
+const ref = useRef<HTMLInputElement>(null)
+
+{items.map(item => <Row key={item.id} item={item} />)}
+{isLoading ? <Spinner /> : <List />}
+{error && <p role="alert">{error.message}</p>}
+```
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+```tsx
+app/
+  layout.tsx          shared shell
+  page.tsx            route /
+  blog/[slug]/page.tsx   route /blog/:slug
+  api/users/route.ts  API endpoint
+  loading.tsx  error.tsx  not-found.tsx
+
+// Server component: the default. Fetch data directly.
+export default async function Page() {
+  const posts = await getPosts()
+  return <List posts={posts} />
+}
+
+'use client'          // first line: a client component, for state and events
+
+export async function GET() { return Response.json(data) }
+
+'use server'          // a server action, called from a form
+export async function save(formData: FormData) { ... }
+```
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+```text
+GET     read            200 OK
+POST    create          201 Created
+PUT     replace         200 OK or 204 No Content
+PATCH   change part     200 OK
+DELETE  remove          204 No Content
+
+400 Bad Request         the input is wrong
+401 Unauthorized        not signed in
+403 Forbidden           signed in, not allowed
+404 Not Found
+409 Conflict            it clashes with the current state
+422 Unprocessable       valid shape, failed a rule
+429 Too Many Requests
+500 Server Error        our fault
+
+curl -i https://api.example.com/users/1
+curl -X POST -H "Content-Type: application/json" -d '{"name":"Ana"}' URL
+```
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+```bash
+git switch -c feat/BOOK-001-free-slots   # new branch for one task
+git status                                # what changed
+git add -p                                # stage piece by piece
+git commit -m "feat(booking): show free slots"
+git push -u origin HEAD
+
+git switch main && git pull               # latest main
+git rebase main                           # replay your work on it
+git stash ; git stash pop                 # park and restore
+git log --oneline -10
+git diff main                             # everything on your branch
+git restore path/to/file                  # discard a change
+git revert <commit>                       # undo with a new commit
+```
+
+</Tabs.Tab>
+</Tabs>
+
+See the [Web Developer Roadmap](/growth/web/roadmap) for what to learn at each level.

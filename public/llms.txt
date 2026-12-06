@@ -1,6 +1,6 @@
 # Stratpoint Engineering Hub
 
-> How Stratpoint builds software with AI agents and Nexus, the tool and framework for its AI SDLC workflow. One standalone section per role, plus default stacks and best practices per stack.
+> How Stratpoint builds software with AI agents and Nexus, the tool and framework for its AI SDLC workflow. One section per role, standards per stack, and a roadmap and cheat sheet per position and career level.
 
 Pages are MDX or Markdown. Each link below is the raw file.
 
@@ -20,63 +20,49 @@ Pages are MDX or Markdown. Each link below is the raw file.
 - [Developer - Start Here](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/developer/start-here.mdx): You take one task at a time to a reviewed pull request. An AI agent drafts the work. You decide what gets built, approve the plan, check the result and put your name on it.
 - [Developer - Training](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/developer/training.mdx): Your training runs in the portal, on your own laptop: learning and practice labs first, then a capstone. An instructor enrolls you, and you build each part yourself.
 - [Developer - Your Commands](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/developer/commands.mdx): Every task follows the same order: /evaluate, /plan, /apply, /validate, then review, commit and pull request.
-- [Developer - Cheat Sheet](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/developer/cheat-sheet.mdx): One page to keep open while you work. Every code block has a Copy button.
 - [Developer - Done Means](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/developer/done-means.mdx): A task is done when the checks pass, every acceptance criterion is proven, a person has reviewed it, and you can explain every line. Passing tests alone is not done.
-- [Developer - Roadmap](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/developer/roadmap.mdx): Your roadmap follows the skills assessment. Each step below is a skill you rate yourself on, with the rating expected at each career level. A gap in your assessment points to one step here.
 
 ## 2. Your role: tech-lead
 
 - [Tech Lead - Start Here](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/tech-lead/start-here.mdx): You turn the approved architecture and screens into a working Day 0 app, split the work into task lists, and review the developers' pull requests.
 - [Tech Lead - Training](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/tech-lead/training.mdx): A tech lead trains on the Developer path, then runs Day 0 in a Capstone A. There is no separate tech lead lab in the portal.
 - [Tech Lead - Your Commands](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/tech-lead/commands.mdx): Three commands are yours: /scaffold once, /dev-tasks-planner per epic, and /pr-review every day. You also have every developer command.
-- [Tech Lead - Cheat Sheet](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/tech-lead/cheat-sheet.mdx): One page for Day 0, task planning and reviews.
 - [Tech Lead - Done Means](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/tech-lead/done-means.mdx): Day 0 is done when a developer can clone the repository, run one command and see a working app on mock data. A review is done when a person has read the findings and decided.
-- [Tech Lead - Roadmap](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/tech-lead/roadmap.mdx): A tech lead is rated on the same skills as every engineer in the skills assessment. The ones below carry the most weight for the role. A gap in your assessment points to one row here.
 
 ## 2. Your role: devops
 
 - [DevOps - Start Here](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/devops/start-here.mdx): You keep every app shippable, observable and recoverable. You work in code and review it in pull requests. The pipeline changes the live systems, not your laptop and not the agent.
 - [DevOps - Training](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/devops/training.mdx): Your training runs in the portal, on your own laptop: learning and practice labs first, then a capstone. An instructor enrolls you, and you build each part yourself.
 - [DevOps - Your Commands](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/devops/commands.mdx): The task loop is the same as a developer's. What changes is what each step reads and what it must show you: the diff, the rollout and the rollback.
-- [DevOps - Cheat Sheet](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/devops/cheat-sheet.mdx): One page to keep open while you work.
 - [DevOps - Done Means](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/devops/done-means.mdx): A change is done when its checks pass, it has a written rollback, a person has reviewed it, the pipeline has applied it, and you have seen it healthy.
-- [DevOps - Roadmap](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/devops/roadmap.mdx): Your roadmap follows the skills assessment. Each row is a skill you rate yourself on, with the rating expected at each career level. A gap in your assessment points to one row here.
 
 ## 2. Your role: data
 
 - [Data - Start Here](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/data/start-here.mdx): Data engineers make the data correct, fast and recoverable. Data analysts turn it into answers people act on. Both use the same four steps developers use, on SQL, pipelines, notebooks and reports.
 - [Data - Training](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/data/training.mdx): Your training runs in the portal, on your own laptop: learning and practice labs first, then a capstone. An instructor enrolls you, and you build each part yourself.
 - [Data - Your Commands](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/data/commands.mdx): The task loop is /evaluate, /plan, /apply, /validate. What each step covers depends on whether you are changing data or answering a question.
-- [Data - Cheat Sheet](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/data/cheat-sheet.mdx): One page to keep open while you work.
 - [Data - Done Means](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/data/done-means.mdx): A change is done when it is reversible, checked on staging and reviewed. An answer is done when someone else could reproduce it and it says what it means.
-- [Data - Roadmap](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/data/roadmap.mdx): Your roadmap follows the skills assessment. Each row is a skill you rate yourself on, with the rating expected at each career level. A gap in your assessment points to one row here.
 
 ## 2. Your role: architect
 
 - [Architect - Start Here](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/architect/start-here.mdx): You decide how the product is built: the architecture, its epics and the platform. Designers, the tech lead and DevOps all build from what you write. You work in docs/ and never touch code.
 - [Architect - Training](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/architect/training.mdx): You train on CareSlot, the example clinic booking app that comes with Nexus. You start from a merged BRD and PRD and finish with an architecture, one ADR per epic and the platform document.
 - [Architect - Your Commands](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/architect/commands.mdx): One command does the main work. It runs in steps: it looks first, shows you a plan and stops for your approval, writes, then checks its own work against your team's guide. Nothing is written before yo
-- [Architect - Cheat Sheet](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/architect/cheat-sheet.mdx): One page to keep open while you write the architecture.
 - [Architect - Done Means](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/architect/done-means.mdx): The architecture is done when the tech lead can run /scaffold on it without coming back to you, and DevOps can build the platform without deciding anything.
-- [Architect - Roadmap](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/architect/roadmap.mdx): An architect is rated on the same skills as every engineer in the skills assessment. The ones below carry the most weight for the role.
 
 ## 2. Your role: designer
 
 - [Designer - Start Here](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/designer/start-here.mdx): You design the screens. Developers build them in whatever stack the architect chose. Nexus checks your screens against your team's design guide and the requirements before anything is built.
 - [Designer - Training](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/designer/training.mdx): You train on CareSlot, the example clinic booking app that comes with Nexus. You start from the requirements and the architect's epics and finish with merged screens the tech lead can build from.
 - [Designer - Your Commands](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/designer/commands.mdx): One command is yours, and it is optional. /design either reviews an export or creates screens from your design system.
-- [Designer - Cheat Sheet](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/designer/cheat-sheet.mdx): One page to keep open while you hand over screens.
 - [Designer - Done Means](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/designer/done-means.mdx): A design is done when the tech lead can build Day 0 from it without asking what a screen does when it is empty, loading or broken.
-- [Designer - Roadmap](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/designer/roadmap.mdx): Your path is about designs that can be built exactly as drawn: tokens instead of raw values, every state designed, every screen tied to a requirement.
 
 ## 2. Your role: product
 
 - [Product - Start Here](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/product/start-here.mdx): You decide what gets built and why. You turn meetings, notes and client documents into two documents with stable IDs: the Business Requirements Document and the Product Requirements Document. Every la
 - [Product - Training](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/product/training.mdx): You train on CareSlot, the example clinic booking app that comes with Nexus. You start from a client's notes and finish with a merged BRD and PRD, then handle a change request.
 - [Product - Your Commands](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/product/commands.mdx): Four commands are yours. Each works the same way: it looks at what is already there, asks you what is missing, shows a plan and stops for your approval, writes, then checks its own work.
-- [Product - Cheat Sheet](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/product/cheat-sheet.mdx): One page to keep open while you write requirements.
 - [Product - Done Means](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/product/done-means.mdx): Requirements are done when an architect can decide from them, a developer can build from them, and a tester can check them, without asking you what you meant.
-- [Product - Roadmap](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/roles/product/roadmap.mdx): Your path is about writing requirements that hold up: clear enough to build from, traceable enough to change safely.
 
 ## 3. Your stack: web
 
@@ -124,4 +110,16 @@ Pages are MDX or Markdown. Each link below is the raw file.
 ## 4. Your growth
 
 - [Career Growth](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/growth/career-growth.mdx): Every engineer has a level, a path and a plan. Your level says what is expected of you. Your path says where you can go. Your plan says what you do next.
+- [Web Developer Roadmap](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/growth/web/roadmap.mdx): You build web applications: what the user sees, and the services behind it. This roadmap shows what to learn at each career level, from Intern to Principal Engineer.
+- [Web Developer Cheat Sheet](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/growth/web/cheat-sheet.mdx): The commands and patterns you reach for most. Every block has a Copy button.
+- [Mobile Developer Roadmap](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/growth/mobile/roadmap.mdx): You build mobile applications for iOS and Android. This roadmap shows what to learn at each career level, from Intern to Principal Engineer.
+- [Mobile Developer Cheat Sheet](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/growth/mobile/cheat-sheet.mdx): The commands and patterns you reach for most. Every block has a Copy button.
+- [Data Engineer Roadmap](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/growth/data-engineering/roadmap.mdx): You make data correct, fast and recoverable: models, pipelines, warehouses and streams. This roadmap shows what to learn at each career level, from Intern to Principal Engineer.
+- [Data Engineer Cheat Sheet](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/growth/data-engineering/cheat-sheet.mdx): The commands and patterns you reach for most. Every block has a Copy button.
+- [Data Analyst Roadmap](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/growth/data-analytics/roadmap.mdx): You turn data into answers people act on: questions, metrics, queries, reports and dashboards. This roadmap shows what to learn at each career level, from Intern to Principal Engineer.
+- [Data Analyst Cheat Sheet](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/growth/data-analytics/cheat-sheet.mdx): The queries, formulas and patterns you reach for most. SQL is PostgreSQL syntax. Every block has a Copy button.
+- [Cloud Engineer Roadmap](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/growth/cloud/roadmap.mdx): You design and build the cloud platforms our products run on. This roadmap shows what to learn at each career level, from Intern to Principal Engineer.
+- [Cloud Engineer Cheat Sheet](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/growth/cloud/cheat-sheet.mdx): The commands and patterns you reach for most. Every block has a Copy button.
+- [DevOps Engineer Roadmap](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/growth/devops/roadmap.mdx): You keep every app shippable, observable and recoverable: pipelines, clusters and operations. This roadmap shows what to learn at each career level, from Intern to Principal Engineer.
+- [DevOps Engineer Cheat Sheet](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/growth/devops/cheat-sheet.mdx): The commands and patterns you reach for most. Every block has a Copy button.
 - [Engineering 2027](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/growth/engineering-2027.mdx): In 2026 we built them. In 2027 we use them, every day, until they are a habit.
