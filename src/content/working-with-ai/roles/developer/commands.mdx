@@ -3,7 +3,6 @@ title: Developer - Your Commands
 ---
 
 import { Callout, Tabs } from 'nextra/components'
-import { Flow } from '@/components/Flow'
 
 # Developer: Your Commands
 
@@ -11,16 +10,17 @@ Every task follows the same order: `/evaluate`, `/plan`, `/apply`, `/validate`, 
 
 Each command only works when the context it reads is already in the repository. Every command below starts with a **Before you run this** box. If something in the box is missing, stop and get it. Do not ask the agent to guess.
 
-<Flow steps={[
-  '/evaluate',
-  '/plan',
-  { name: 'You approve the plan', kind: 'gate' },
-  '/apply',
-  '/validate',
-  '/code-review',
-  '/commit',
-  '/create-pr'
-]} />
+```mermaid
+flowchart LR
+  E["/evaluate"] --> P["/plan"]
+  P --> G{{"You approve the plan"}}
+  G --> A["/apply"]
+  A --> V["/validate"]
+  V --> R["/code-review"]
+  R --> C["/commit"]
+  C --> PR["/create-pr"]
+  class G gate
+```
 
 ## The task loop
 

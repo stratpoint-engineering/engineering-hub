@@ -3,21 +3,21 @@ title: Tech Lead - Your Commands
 ---
 
 import { Callout, Tabs } from 'nextra/components'
-import { Flow } from '@/components/Flow'
 
 # Tech Lead: Your Commands
 
 Three commands are yours: `/scaffold` once, `/dev-tasks-planner` per epic, and `/pr-review` every day. You also have every developer command.
 
-<Flow steps={[
-  { name: 'Requirements, architecture, screens', detail: 'merged' },
-  '/scaffold',
-  { name: 'You run the app', kind: 'gate' },
-  '/commit and /create-pr',
-  '/dev-tasks-planner',
-  'Developers: /evaluate ...',
-  '/pr-review'
-]} />
+```mermaid
+flowchart LR
+  R["Requirements, architecture, screens<br/>merged"] --> S["/scaffold"]
+  S --> G{{"You run the app"}}
+  G --> C["/commit and /create-pr"]
+  C --> T["/dev-tasks-planner"]
+  T --> D["Developers: /evaluate ..."]
+  D --> P["/pr-review"]
+  class G gate
+```
 
 ## /scaffold
 

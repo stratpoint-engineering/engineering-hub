@@ -3,7 +3,6 @@ title: Security
 ---
 
 import { Callout, Tabs } from 'nextra/components'
-import { Flow } from '@/components/Flow'
 
 # Security
 
@@ -11,14 +10,15 @@ Security is not a phase at the end, and it is not only the security team's job. 
 
 ## Security in every step
 
-<Flow steps={[
-  { name: 'Requirements', detail: 'what must be protected' },
-  { name: 'Architecture', detail: 'how it could be attacked' },
-  { name: 'Build', detail: 'secure by default' },
-  { name: 'Test', detail: 'the pipeline scans' },
-  { name: 'Review', detail: 'a person checks', kind: 'gate' },
-  { name: 'Operate', detail: 'watch and respond' }
-]} />
+```mermaid
+flowchart LR
+  R["Requirements<br/>what must be protected"] --> A["Architecture<br/>how it could be attacked"]
+  A --> B["Build<br/>secure by default"]
+  B --> T["Test<br/>the pipeline scans"]
+  T --> V{{"Review<br/>a person checks"}}
+  V --> O["Operate<br/>watch and respond"]
+  class V gate
+```
 
 | Step | What you do for security |
 |---|---|

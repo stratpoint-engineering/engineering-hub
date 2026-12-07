@@ -73,7 +73,18 @@ function ruleProblems(source) {
 
 let count = 0
 let failed = 0
+let components = 0
+// The IDP renders only Callout, Steps, Tabs, FileTree and Cards: a page with any other component loses its formatting there.
+const IDP_COMPONENTS = new Set(['Callout', 'Steps', 'Tabs', 'Tab', 'FileTree', 'Cards', 'Card'])
 for (const file of files(process.argv[2] || 'src/content')) {
+  const text = fs.readFileSync(file, 'utf8').replace(/^```[\s\S]*?^```/gm, '').replace(/`[^`\n]*`/g, '')
+  for (const m of text.matchAll(/^import .*$|<([A-Z][\w]*)(?:\.\w+)?[\s/>]/gm)) {
+    const name = m[1]
+    if (m[0].startsWith('import') ? !/from 'nextra\/components'/.test(m[0]) : !IDP_COMPONENTS.has(name)) {
+      components++
+      console.log(`${file}  the IDP cannot render this, use a \`\`\`mermaid diagram: ${m[0].trim()}`)
+    }
+  }
   for (const { line, source } of blocks(file)) {
     count++
     const problems = []
@@ -89,5 +100,5 @@ for (const file of files(process.argv[2] || 'src/content')) {
     }
   }
 }
-console.log(`${count} diagrams checked, ${failed} with problems`)
-process.exit(failed ? 1 : 0)
+console.log(`${count} diagrams checked, ${failed} with problems; ${components} components the IDP cannot render`)
+process.exit(failed || components ? 1 : 0)

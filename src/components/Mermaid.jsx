@@ -9,6 +9,9 @@
 // A label written "Name<br/>detail" shows the name in bold and the detail smaller.
 // The rules for authors are in CONTRIBUTING.md → Diagrams.
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
+import { Flow } from './Flow'
+import { LifecycleLoop } from './LifecycleLoop'
+import { readFlowchart } from './diagram-source'
 
 function useIsVisible(ref) {
   const [isIntersecting, setIsIntersecting] = useState(false)
@@ -95,7 +98,18 @@ function hubConfig() {
   }
 }
 
+// Every ```mermaid block comes here. A straight chain is drawn as <Flow> chips and a `%% hub: loop` chain as the
+// infinity loop (see diagram-source.js); everything else is drawn by Mermaid.
 export function Mermaid({ chart }) {
+  const text = source(chart)
+  const plan = readFlowchart(text)
+  // The loop shows the step names; the page's own table carries what each step means.
+  if (plan?.type === 'loop') return <LifecycleLoop steps={plan.steps.map(({ name }) => ({ name }))} halves={plan.halves} />
+  if (plan?.type === 'flow') return <Flow steps={plan.steps} loop={plan.loop} />
+  return <MermaidChart chart={chart} />
+}
+
+function MermaidChart({ chart }) {
   const id = useId()
   const [failed, setFailed] = useState(false)
   const [scrolls, setScrolls] = useState(false)
