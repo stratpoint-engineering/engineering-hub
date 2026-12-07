@@ -1,0 +1,155 @@
+---
+title: Product - Your Commands
+---
+
+import { Callout } from 'nextra/components'
+
+# Product: Your Commands
+
+Four commands are yours. Each works the same way: it looks at what is already there, asks you what is missing, shows a plan and stops for your approval, writes, then checks its own work.
+
+## /brd
+
+<Callout type="info">
+  **Before you run this**
+
+  - Nexus is set up in your clone: `nexus init . --role product`.
+  - You have the client's notes, emails or brief in a file, or you can describe the problem.
+</Callout>
+
+```text
+/brd notes/client-kickoff.md
+/brd "clinics lose money on patients who do not show up"
+```
+
+| It does | You decide | Check in the output |
+|---|---|---|
+| Writes the BRD: the problem, the goals, the business rules and the success metrics | Whether each business rule is what the client actually said | Every rule has an ID. Every success metric says what is counted and which data measures it. Anything unknown is an Open Question with an owner |
+
+## /prd
+
+<Callout type="info">
+  **Before you run this**
+
+  - The BRD is written and you agree with it.
+</Callout>
+
+| It does | You decide | Check in the output |
+|---|---|---|
+| Writes the PRD from the BRD: user stories, requirements and acceptance criteria | Whether a developer could build from it and a tester could check it | Every story traces to a business rule. Every acceptance criterion can be tested by a person |
+
+## /requirements
+
+<Callout type="info">
+  **Before you run this**
+
+  - You have existing requirements in a file: a Word document, a PDF or a wiki export.
+</Callout>
+
+```text
+/requirements docs/old-spec.pdf
+```
+
+It brings them into `docs/requirements/` and keeps their IDs. It shows its plan and questions, then waits for your go.
+
+<Callout type="warning">
+  **Nexus does not read code to write requirements.** For an existing product with nothing written down, describe how it works today in `/brd`.
+</Callout>
+
+## /change-request
+
+<Callout type="info">
+  **Before you run this**
+
+  - The BRD and PRD are merged.
+  - The client has asked for a change, and you can state it in a sentence.
+</Callout>
+
+```text
+/change-request CR-001 "lower the no-show target from 15% to 10%"
+```
+
+| It does | You decide | Check in the output |
+|---|---|---|
+| Updates the requirement documents first, records the change in `docs/change-requests/`, then names only the affected tasks | Whether the change is what the client agreed | Which requirements changed, and which tasks are affected. Tasks that do not trace to the change stay as they are |
+
+## /commit and /create-pr
+
+Each shows what it will do and waits for your yes. Nothing is committed or pushed before you have reviewed it. The architect starts from your merged PRD.
+
+## When a command stops
+
+| Marker | Meaning | What you do |
+|---|---|---|
+| `[BLOCKED]` | The document cannot be written until something is cleared | Get the missing input from the person it names |
+| `[ROADBLOCK]` | The document can be written, but a later step will be stopped | The item goes to Open Questions. Ask its owner now |
+
+A gap the agent can fill from your sources is an issue, not a blocker. A gap only the client can fill is a question for the client.
+
+## Quick reference
+
+Keep this part open while you work.
+
+### From notes to a merged PRD
+
+```text
+nexus init . --role product      once, in your clone
+/brd notes/client-kickoff.md     answer what it asks, then say go
+/prd                             read every acceptance criterion
+/commit
+/create-pr                       the architect starts once it is merged
+```
+
+### When the client changes something
+
+```text
+/change-request CR-001 "the change, in one sentence"
+```
+
+### The IDs
+
+| ID | What it is | Written in |
+|---|---|---|
+| `BR-` | A business rule | BRD |
+| `MET-` | A success metric: what is counted, over what period, from which data | BRD |
+| `US-` | A user story | PRD |
+| `FR-` | A functional requirement | PRD |
+| `NFR-` | A non-functional requirement | PRD |
+| `AC-` | An acceptance criterion | PRD |
+| `CR-` | A change request | `docs/change-requests/` |
+
+### A good acceptance criterion
+
+| Good | Not good |
+|---|---|
+| A patient sees only free slots for the chosen doctor and day | The booking page should work well |
+| A slot booked by one patient cannot be booked by another | Bookings are reliable |
+| The clinic gets a report of no-shows per month and doctor | Reporting is available |
+
+A person must be able to check it and say yes or no.
+
+### What to say to the agent
+
+```text
+the client never said that. move it to open questions
+who decides this? add an owner
+split this story. it is two things
+this criterion cannot be tested. make it specific
+```
+
+### Where things live
+
+| Folder | What is in it |
+|---|---|
+| `docs/requirements/` | The BRD, the PRD and the requirements guide |
+| `docs/requirements/templates/` | The BRD and PRD templates. They are yours to edit |
+| `docs/change-requests/` | One record per change request |
+
+### Never
+
+<Callout type="error">
+  - Never let the agent invent a business rule. An unknown is an Open Question with an owner.
+  - Never paste client secrets or personal data into the agent.
+  - Never put requirements in `docs/arch-docs/`. That folder is read as architecture.
+  - Never change a merged requirement by hand. Use `/change-request`, so the affected tasks are found.
+</Callout>

@@ -1,0 +1,113 @@
+---
+title: Developer - Start Here
+---
+
+import { Callout, Steps, Tabs } from 'nextra/components'
+
+# Developer: Start Here
+
+You take one task at a time to a reviewed pull request. An AI agent drafts the work. You decide what gets built, approve the plan, check the result and put your name on it.
+
+**Do this first:** finish steps 1 to 4 below. They take about half a day.
+
+<Callout type="info">
+  **Interns build without AI.** If you are an intern, you learn the fundamentals first and this section starts for you at Cadet. See [Training](/working-with-ai/roles/developer/training).
+</Callout>
+
+## What you need to know before Nexus
+
+| Term | What it is |
+|---|---|
+| The agent | The AI that reads, plans and writes code: Claude Code, OpenCode or Codex |
+| Nexus | A tool and a framework for the AI SDLC workflow. It is not the AI. It gives you and the agent the same steps to follow |
+| The AI SDLC | How Stratpoint delivers software with agents, from requirements to release |
+| EPAV | The four steps for every task: Evaluate, Plan, Apply, Validate |
+
+An agent is fast and it is often wrong in small ways. It can misread a requirement, change more than you asked, or say a check passed when it did not run. Nexus is built so that you catch those moments. Catching them is your job.
+
+## Your transition path
+
+Each step ends with something you have done, not something you have read.
+
+<Steps>
+
+### Know the rules
+
+You own what you ship. A person approves every plan and every pull request. The agent changes files in a branch and never touches a live system. No secrets go into a prompt.
+
+### Set up
+
+Install the agent and Nexus once on your computer, then set up each clone:
+
+```bash
+uv tool install nexus-dev-toolkit
+cd my-project
+nexus init .
+nexus doctor
+```
+
+Nexus 4 is in preview. Until it is released, use the preview install in [Nexus Roles](/working-with-ai/roles#install-nexus).
+
+Developer is the default role, so `nexus init .` needs no flag. `nexus doctor` shows what to fix before you go on.
+
+### Do one small task with EPAV
+
+Pick a small task and run the four steps. Read the plan before you approve it.
+
+```text
+/evaluate BOOK-001
+/plan
+/apply
+/validate
+```
+
+### Catch a mistake
+
+Run `/code-review` and read your own diff. Find one place where the agent was wrong and write it down in `CORRECTIONS.md`. Everyone finds one.
+
+### Run the whole flow
+
+Take your labs and capstone in the portal. See [Training](/working-with-ai/roles/developer/training).
+
+### Use it on a project
+
+This section becomes your daily reference. Start with [Your Commands](/working-with-ai/roles/developer/commands).
+
+### Teach it
+
+Write up what worked for the next cohort and help a teammate through steps 2 to 4.
+
+</Steps>
+
+## What you receive and what you hand on
+
+<Tabs items={['New project', 'Existing project']}>
+  <Tabs.Tab>
+| | |
+|---|---|
+| You receive | The tech lead's Day 0, merged: the app running on mock data, and the task lists in `docs/dev-tasks/` |
+| You start with | `/evaluate` |
+| You hand on | A reviewed pull request for one task |
+  </Tabs.Tab>
+  <Tabs.Tab>
+| | |
+|---|---|
+| You receive | The repository as it is. Nothing from the other roles is required |
+| You start with | `nexus init .` then `/evaluate "what to change"` |
+| You hand on | A reviewed pull request for one change |
+  </Tabs.Tab>
+</Tabs>
+
+<Callout type="warning">
+  **Never run `/scaffold` on a repository that already has an app.** `/scaffold` is for Day 0 on a new project and it stops when it finds an existing app. On existing code, start with `/evaluate`.
+</Callout>
+
+## Next
+
+| If you want to | Go to |
+|---|---|
+| Train before your first real task | [Training](/working-with-ai/roles/developer/training) |
+| See every command, what it needs, and a quick reference | [Your Commands](/working-with-ai/roles/developer/commands) |
+| Know when the work is finished | [Done Means](/working-with-ai/roles/developer/done-means) |
+| See the roadmap and cheat sheet for a Web Developer | [Web Developer](/positions/web/roadmap) |
+| See the roadmap and cheat sheet for a Mobile Developer | [Mobile Developer](/positions/mobile/roadmap) |

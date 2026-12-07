@@ -1,0 +1,70 @@
+---
+title: Code Review and Quality
+---
+
+import { Callout, Tabs } from 'nextra/components'
+import { Flow } from '@/components/Flow'
+
+# Code Review and Quality
+
+Quality is not a phase at the end. It is built in by the author, checked by the pipeline, and confirmed by a teammate.
+
+<Flow steps={[
+  { name: 'You', detail: 'write and test' },
+  { name: 'The pipeline', detail: 'checks every push' },
+  { name: 'A teammate', detail: 'reviews', kind: 'gate' },
+  'Merge'
+]} />
+
+## Before you ask for a review
+
+- Read your own diff from top to bottom.
+- Run the tests and the linter locally.
+- Keep the pull request to one task.
+- Say in the description what changed, why, and how you tested it.
+
+## How we review
+
+<Tabs items={['As the author', 'As the reviewer']}>
+<Tabs.Tab>
+
+- Respond to every comment, even if only to acknowledge it.
+- Ask when a comment is unclear. Do not guess.
+- Do not take it personally. The review is about the code.
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+- Review the code, not the person.
+- Be specific: "this could be clearer as X" helps more than "this is confusing".
+- Say which comments block the merge and which are suggestions.
+- Approve when it is good enough to ship, not when it is perfect.
+
+</Tabs.Tab>
+</Tabs>
+
+## What a reviewer looks for
+
+| Area | The question |
+|---|---|
+| Correctness | Does it do what the task says, including the edge cases? |
+| Readability | Will someone understand this in six months? |
+| Tests | Would these tests fail if the code were wrong? |
+| Security | Is every input validated? Are there any secrets in the code? |
+| Performance | Is anything obviously slow or wasteful? |
+| Scope | Does it change only what the task needs? |
+
+## The checklist for your stack
+
+| Stack | Rules | Review checklist |
+|---|---|---|
+| Web | [Best Practices](/stacks/web/best-practices) | [Checklist](/stacks/web/code-review-checklist) |
+| Mobile | [Best Practices](/stacks/mobile/best-practices) | [Checklist](/stacks/mobile/code-review-checklist) |
+| Backend | [Best Practices](/stacks/backend/best-practices) | [Checklist](/stacks/backend/code-review-checklist) |
+| Data | [Best Practices](/stacks/data/best-practices) | [Checklist](/stacks/data/code-review-checklist) |
+| Cloud | [Best Practices](/stacks/cloud/best-practices) | [Checklist](/stacks/cloud/code-review-checklist) |
+| AI / ML | [Best Practices](/stacks/ai-ml/best-practices) | [Checklist](/stacks/ai-ml/code-review-checklist) |
+
+<Callout type="info">
+  These rules apply to every line, whoever or whatever wrote it. See [Engineering Principles](/engineering/engineering-principles).
+</Callout>

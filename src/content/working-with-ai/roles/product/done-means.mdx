@@ -1,0 +1,38 @@
+---
+title: Product - Done Means
+---
+
+import { Callout } from 'nextra/components'
+
+# Product: Done Means
+
+Requirements are done when an architect can decide from them, a developer can build from them, and a tester can check them, without asking you what you meant.
+
+This page adds the Nexus checks for this role to the definition every project uses: [What "done" means](/engineering/how-a-project-runs#what-done-means).
+
+## The two halves
+
+| The AI checks | You check |
+|---|---|
+| Every rule, story and criterion has an ID | Every business rule is what the client actually said |
+| Every user story traces to a business rule | Nothing was assumed that the client never said |
+| Every success metric says what is counted and which data measures it | Every acceptance criterion can be checked by a person |
+| The documents follow your team's requirements guide | Every Open Question has an owner |
+
+## Before you open the pull request
+
+- [ ] The BRD states the problem and the goals in the client's words.
+- [ ] Every success metric has a data person's agreement on how it is measured.
+- [ ] Every acceptance criterion is specific enough to test.
+- [ ] Open Questions are listed, each with an owner.
+- [ ] No client secret or personal data is in the documents.
+
+## A change request is done when
+
+- [ ] The requirement documents were changed first.
+- [ ] The record is in `docs/change-requests/`.
+- [ ] The affected tasks are named, and the tech lead knows.
+
+<Callout type="info">
+  **You own what gets built.** The agent writes the documents. You decide what the product must do.
+</Callout>

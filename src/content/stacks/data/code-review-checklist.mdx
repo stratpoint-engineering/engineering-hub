@@ -1,0 +1,66 @@
+---
+title: Data Code Review Checklist
+---
+
+# Data Code Review Checklist
+
+Use this checklist when you review a Data pull request. You decide whether it merges.
+
+## Before you read the code
+
+- [ ] The pull request holds one task.
+- [ ] Every check passed. None says not run.
+- [ ] The AI review has no open critical or high finding.
+- [ ] You understand what the task was meant to do.
+
+## Every project
+
+
+- [ ] One task, one branch, one pull request.
+- [ ] Commit messages follow Conventional Commits.
+- [ ] A person reads and approves the plan before any change is applied.
+- [ ] Every acceptance criterion has a test, named after it.
+- [ ] A pull request is reviewed by a person before it merges. The AI reviews come first, not instead.
+- [ ] No password, key, token or personal data in code, commits, logs or agent sessions.
+- [ ] The agent changes files in a branch. It never runs against production, a client environment or a live database.
+- [ ] A check that could not run is reported as not run. It is never counted as passed.
+
+## Reading and writing data
+
+
+- [ ] Queries in checks and tasks read staging or a read replica, never production.
+- [ ] A migration or a write against a shared database is never run from a laptop or by the agent.
+
+## Pipelines
+
+
+- [ ] Pipeline operations are idempotent: running one twice gives the same result.
+- [ ] Every pipeline handles errors, logs what it did and can be monitored.
+
+## Data quality
+
+
+- [ ] Incoming data is validated: schema, data types, constraints and business rules.
+- [ ] Quality is measured on completeness, accuracy, consistency, timeliness and uniqueness.
+
+## Modelling
+
+
+- [ ] Names are consistent, data types are appropriate and constraints are declared.
+
+## Answers
+
+
+- [ ] A number is run twice and reconciled with its source before it is reported.
+- [ ] An answer states the question, the number, the definition and the caveats.
+
+## Governance and security
+
+
+- [ ] Data is encrypted at rest and in transit.
+- [ ] Access is role-based, with column-level and row-level security where needed.
+- [ ] Retention and lineage are documented.
+
+## Your decision
+
+The rules are in [Data Best Practices](/stacks/data/best-practices). What the author should have checked is in [Done Means](/working-with-ai/roles/data/done-means). Approve only what you would be willing to maintain.

@@ -1,0 +1,147 @@
+---
+title: Cloud Engineer Cheat Sheet
+---
+
+import { Tabs } from 'nextra/components'
+
+# Cloud Engineer: Cheat Sheet
+
+The commands and patterns you reach for most. Every block has a Copy button.
+
+<Tabs items={['AWS CLI', 'Terraform', 'Terraform code', 'Networking', 'Naming and tags', 'Git']}>
+<Tabs.Tab>
+
+```bash
+aws sts get-caller-identity                 # who am I, which account
+aws configure list-profiles ; export AWS_PROFILE=staging
+
+aws s3 ls s3://bucket/prefix/
+aws s3 cp file.csv s3://bucket/path/ ; aws s3 sync ./dist s3://bucket/
+
+aws ec2 describe-instances --query "Reservations[].Instances[].[InstanceId,State.Name,PrivateIpAddress]" --output table
+aws logs tail /aws/lambda/my-fn --follow
+aws secretsmanager get-secret-value --secret-id app/db --query SecretString --output text
+aws ecs update-service --cluster c --service s --force-new-deployment
+aws iam simulate-principal-policy --policy-source-arn ARN --action-names s3:GetObject
+```
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+```bash
+terraform init                    # providers and backend
+terraform fmt -recursive
+terraform validate
+terraform plan -out tfplan        # read every line of the plan
+terraform show tfplan
+# apply runs in the pipeline after the merge, never from a laptop or an agent
+
+terraform state list
+terraform state show aws_s3_bucket.logs
+terraform import aws_s3_bucket.logs my-logs-bucket   # bring an existing resource under code
+terraform output
+
+# In a plan:  + create   ~ change in place   -/+ replace   - destroy
+# -/+ on a database or a bucket means data loss. Stop and ask.
+```
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+```hcl
+terraform {
+  required_version = ">= 1.11"
+  backend "s3" {
+    bucket       = "tf-state"
+    key          = "app/prod.tfstate"
+    region       = "ap-southeast-1"
+    use_lockfile = true
+  }
+}
+
+variable "environment" { type = string }
+
+locals {
+  name = "${var.environment}-apse1-web"
+  tags = { Environment = var.environment, Owner = "platform", Application = "web" }
+}
+
+module "network" {
+  source      = "./modules/network"
+  environment = var.environment
+}
+
+resource "aws_s3_bucket" "logs" {
+  bucket = "${local.name}-logs"
+  tags   = local.tags
+  lifecycle { prevent_destroy = true }
+}
+
+output "bucket" { value = aws_s3_bucket.logs.id }
+```
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+```text
+10.0.0.0/16      65,536 addresses     a VPC
+10.0.1.0/24         256 addresses     a subnet
+10.0.1.0/28          16 addresses
+
+Public subnet     has a route to an internet gateway
+Private subnet    reaches out through a NAT gateway, cannot be reached from outside
+Security group    stateful, attached to a resource, allow rules only
+Network ACL       stateless, attached to a subnet, allow and deny
+
+dig example.com ; dig +short example.com
+curl -I https://example.com
+nc -zv host 5432                  # is the port open?
+traceroute host
+
+22 SSH   53 DNS   80 HTTP   443 HTTPS   5432 PostgreSQL   6379 Redis
+```
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+```text
+Resource name
+{environment}-{region}-{service}-{resource}-{instance}
+prod-us-east-1-web-ec2-01
+
+Tags on every resource
+Environment     dev, staging, prod
+Owner           the team that answers for it
+Cost center
+Application
+Service
+Compliance
+
+Access
+Least privilege, through roles. No long-lived keys.
+Secrets live in a secrets manager and are rotated. Never in code.
+```
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+```bash
+git switch -c feat/BOOK-001-free-slots   # new branch for one task
+git status                                # what changed
+git add -p                                # stage piece by piece
+git commit -m "feat(booking): show free slots"
+git push -u origin HEAD
+
+git switch main && git pull               # latest main
+git rebase main                           # replay your work on it
+git stash ; git stash pop                 # park and restore
+git log --oneline -10
+git diff main                             # everything on your branch
+git restore path/to/file                  # discard a change
+git revert <commit>                       # undo with a new commit
+```
+
+</Tabs.Tab>
+</Tabs>
+
+See the [Cloud Engineer Roadmap](/positions/cloud/roadmap) for what to learn at each level.

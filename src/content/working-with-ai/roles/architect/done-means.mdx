@@ -1,0 +1,41 @@
+---
+title: Architect - Done Means
+---
+
+import { Callout } from 'nextra/components'
+
+# Architect: Done Means
+
+The architecture is done when the tech lead can run `/scaffold` on it without coming back to you, and DevOps can build the platform without deciding anything.
+
+This page adds the Nexus checks for this role to the definition every project uses: [What "done" means](/engineering/how-a-project-runs#what-done-means).
+
+## The two halves
+
+| The AI checks | You check |
+|---|---|
+| Every requirement is covered by an epic | Every decision is one you would defend to the client |
+| Every technology has a Choice line | The alternatives you rejected are written down |
+| The documents follow your team's architecture guide | Every platform choice is marked Prescribed or Decision |
+| Every open question has an owner | The client agreed to what is marked Prescribed |
+
+## Before you open the pull request
+
+- [ ] One ADR file per epic.
+- [ ] A Choice line for every technology.
+- [ ] The platform document has a choice for every area, or an open question with an owner.
+- [ ] Every endpoint the product needs has a request and response shape, on a product with no UI.
+- [ ] No requirement is left without an epic.
+
+## When it looks done and is not
+
+| What you see | What it means |
+|---|---|
+| The document mentions technologies but has no Choice lines | Day 0 will stop. Nothing is decided |
+| An open question has no owner | Nobody will answer it |
+| A platform choice is easier than what the client asked for | It is a departure. The client's choice stands |
+| The tech lead is filling gaps to keep moving | The gaps are yours. Take them back |
+
+<Callout type="info">
+  **You own the decisions.** The agent writes them down and checks coverage. It does not choose.
+</Callout>

@@ -1,0 +1,48 @@
+---
+title: Developer - Done Means
+---
+
+import { Callout } from 'nextra/components'
+
+# Developer: Done Means
+
+A task is done when the checks pass, every acceptance criterion is proven, a person has reviewed it, and you can explain every line. Passing tests alone is not done.
+
+This page adds the Nexus checks for this role to the definition every project uses: [What "done" means](/engineering/how-a-project-runs#what-done-means).
+
+## The two halves
+
+| The AI checks | You check |
+|---|---|
+| `/validate` ran every project check from `AGENTS.md`, and none says **not run** | You read the plan before you approved it |
+| `/validate` shows one passed line per acceptance criterion | You read your own diff: `git add -N . && git diff main` |
+| `/code-review` has no open critical or high finding | You can explain why each file changed |
+| The task is **Done** in its task list in `docs/dev-tasks/` | The pull request holds only this task |
+| | A human reviewer approved the pull request |
+
+## Before you open the pull request
+
+- [ ] Every check passed. None was skipped or marked not run.
+- [ ] Every acceptance criterion has a test, and the test is named after it.
+- [ ] The change stays inside the plan. No refactoring outside the task.
+- [ ] No secret, key or personal data is in the code, the commit or the agent session.
+- [ ] Anything the agent got wrong is fixed, and you know why it was wrong.
+- [ ] Blockers are raised with the person who clears them.
+
+## When it looks done and is not
+
+| What you see | What it means |
+|---|---|
+| All tests pass, the task is still **In Progress** | A criterion could not be checked. Read which one |
+| A check says **not run** | The check did not happen. It is not a pass |
+| The diff is larger than the plan | The agent reached beyond the task. Send it back |
+| The agent says a service was not available and it used something else | That is a workaround. It should have reported `[BLOCKED]` |
+| A test was changed so that it passes | Read the test. A weaker test proves nothing |
+
+<Callout type="info">
+  **You own what you ship.** The agent drafts and you decide. "The AI wrote it" is never an answer in a review.
+</Callout>
+
+## In training
+
+Your labs and capstones also grade how you worked. With AI, that means your saved agent sessions and your `CORRECTIONS.md`: the places where the agent was wrong and what you did about it. See [Training](/working-with-ai/roles/developer/training).

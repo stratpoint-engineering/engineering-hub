@@ -1,0 +1,40 @@
+---
+title: Tech Lead - Done Means
+---
+
+import { Callout } from 'nextra/components'
+
+# Tech Lead: Done Means
+
+Day 0 is done when a developer can clone the repository, run one command and see a working app on mock data. A review is done when a person has read the findings and decided.
+
+This page adds the Nexus checks for this role to the definition every project uses: [What "done" means](/engineering/how-a-project-runs#what-done-means).
+
+## Day 0 is done when
+
+- [ ] The app installs and runs with one command and no credentials.
+- [ ] Every screen, or every endpoint on a no-UI project, answers from mock data.
+- [ ] Docker and CI match the platform document.
+- [ ] `AGENTS.md` lists the project's checks, and they pass.
+- [ ] Every gap `/scaffold` found has gone to the architect or the designer.
+- [ ] You ran the app yourself before `/commit`.
+- [ ] The pull request is reviewed by a person and merged.
+
+## Task planning is done when
+
+- [ ] Every requirement is covered by at least one task.
+- [ ] Every task has acceptance criteria a person can test.
+- [ ] Every task fits one pull request.
+- [ ] Every task names who does it: developer, DevOps or data.
+
+## A review is done when
+
+| The AI checks | You check |
+|---|---|
+| `/pr-review` has no open critical or high finding | The pull request does what its task says, and nothing more |
+| Every acceptance criterion is covered | You understand why each file changed |
+| | You approved it yourself. The agent never merges |
+
+<Callout type="info">
+  **You own what reaches `main`.** The reviews report. A person decides.
+</Callout>

@@ -1,0 +1,326 @@
+---
+title: Data Analyst Cheat Sheet
+---
+
+import { Tabs } from 'nextra/components'
+
+# Data Analyst: Cheat Sheet
+
+The queries, formulas and patterns you reach for most. SQL is PostgreSQL syntax. Every block has a Copy button.
+
+<Tabs items={['SQL', 'pandas', 'Excel and Sheets', 'Power BI', 'Statistics', 'Metrics', 'Charts', 'Checklist', 'Git']}>
+<Tabs.Tab>
+
+## Query skeleton and execution order
+
+```sql
+SELECT region, SUM(amount) AS total
+FROM orders o
+JOIN customers c ON c.id = o.customer_id
+WHERE o.status = 'paid'
+GROUP BY region
+HAVING SUM(amount) > 1000
+ORDER BY total DESC
+LIMIT 10;
+```
+
+Runs in this order: FROM → JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT. That is why WHERE cannot use a SELECT alias or an aggregate.
+
+
+## Filters and conditions
+
+```sql
+x IN ('a', 'b')                                  any of a list
+x BETWEEN 1 AND 9                                inclusive range
+name LIKE 'A%'                                   starts with A; ILIKE ignores case
+x IS NULL                                        never use = NULL
+NOT EXISTS (SELECT 1 FROM b WHERE b.id = a.id)   anti-join
+CASE WHEN x > 0 THEN 'up' ELSE 'down' END        if / else
+COALESCE(a, b, 0)                                first non-null
+NULLIF(x, 0)                                     null when x = 0; safe divide
+SELECT DISTINCT ON (k) * … ORDER BY k, d DESC    latest row per key
+```
+
+
+## Joins and set operations
+
+```sql
+INNER JOIN                         only matching rows
+LEFT JOIN                          all left rows, nulls where no match
+FULL OUTER JOIN                    all rows from both sides
+CROSS JOIN                         every combination
+LEFT JOIN b … WHERE b.id IS NULL   in A, missing from B
+JOIN b USING (id)                  same-named key
+UNION ALL UNION                    stack rows: keep / drop duplicates
+INTERSECT EXCEPT                   in both / only in first
+```
+
+Row count grew after a join? The key is not unique on one side. Check with GROUP BY key HAVING COUNT(*) > 1.
+
+
+## Aggregation
+
+```sql
+COUNT(*)                                         all rows
+COUNT(col)                                       non-null values only
+COUNT(DISTINCT col)                              unique values
+SUM(x) FILTER (WHERE status = 'paid')            conditional sum
+SUM(CASE WHEN c THEN x ELSE 0 END)               same, any database
+PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY x)   median
+GROUP BY ROLLUP (a, b)                           subtotals and grand total
+ROUND(100.0 * a / NULLIF(b, 0), 1)               safe percentage
+STRING_AGG(name, ', ')                           join values in a group
+```
+
+
+## Window functions
+
+```sql
+ROW_NUMBER() OVER (PARTITION BY k ORDER BY d DESC)   1 = latest per key
+RANK() DENSE_RANK()                              ties share a rank: gaps / no gaps
+LAG(x) OVER (ORDER BY d)                         previous row; LEAD = next
+SUM(x) OVER (ORDER BY d)                         running total
+SUM(x) OVER (PARTITION BY k)                     group total on every row
+x::numeric / SUM(x) OVER ()                      share of grand total
+AVG(x) OVER (ORDER BY d ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)   7-row moving average
+NTILE(4) OVER (ORDER BY x)                       quartile buckets
+FIRST_VALUE(x) OVER (PARTITION BY k ORDER BY d)   first value per group
+```
+
+
+## Patterns you will reuse
+
+```sql
+-- Deduplicate: keep the latest row per id
+WITH r AS (
+  SELECT *, ROW_NUMBER() OVER (
+    PARTITION BY id ORDER BY updated_at DESC) AS rn
+  FROM raw_orders)
+SELECT * FROM r WHERE rn = 1;
+-- Top 3 per group: same query, WHERE rn <= 3
+```
+
+```sql
+-- Month-over-month change
+SELECT month, rev,
+  rev - LAG(rev) OVER (ORDER BY month) AS diff,
+  ROUND(100.0 * (rev - LAG(rev) OVER (ORDER BY month))
+    / NULLIF(LAG(rev) OVER (ORDER BY month), 0), 1) AS pct
+FROM monthly_revenue;
+```
+
+```sql
+-- Cohort month for every order
+SELECT o.*, DATE_TRUNC('month', MIN(order_date)
+  OVER (PARTITION BY customer_id)) AS cohort
+FROM orders o;
+```
+
+
+## Dates and text
+
+```sql
+DATE_TRUNC('month', ts)            start of the month
+EXTRACT(YEAR FROM ts)              also MONTH, DOW, HOUR
+ts + INTERVAL '7 days'             date arithmetic
+CURRENT_DATE - order_date          days between two dates
+TO_CHAR(ts, 'YYYY-MM')             format as text
+ts AT TIME ZONE 'Asia/Manila'      convert time zone
+CAST(x AS numeric) x::numeric      change type
+LOWER(TRIM(s))                     normalise text
+LEFT(s, 3) SPLIT_PART(s, '-', 1)   take part of a string
+a || ' ' || b                      join text
+REPLACE(s, 'old', 'new')           substitute
+```
+
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+## Load and inspect
+
+```python
+pd.read_csv('f.csv', parse_dates=['date'])   load with dates
+pd.read_excel('f.xlsx', sheet_name='Q1')     one Excel sheet
+pd.read_sql(query, conn)                     from a database
+df.head() df.sample(5)                       peek at rows
+df.shape df.dtypes df.info()                 size and types
+df.describe(include='all')                   summary statistics
+df['c'].value_counts(dropna=False)           frequencies, nulls included
+df.isna().sum()                              nulls per column
+df.duplicated(subset=['id']).sum()           duplicate keys
+df.nunique()                                 unique values per column
+```
+
+
+## Select, filter, transform
+
+```python
+df.loc[df.amount > 100, ['id', 'amount']]        rows by condition, columns by name
+df.query("status == 'paid' and amount > 100")    readable filter
+df[df.c.isin(['x', 'y'])]                        match a list
+df.sort_values(['a', 'b'], ascending=[True, False])   sort
+df.assign(margin=lambda d: d.rev - d.cost)       new column
+df.rename(columns={'old': 'new'})                rename
+np.where(df.x > 0, 'up', 'down')                 if / else column
+pd.cut(df.age, bins=[0, 18, 35, 60, 120])        bucket numbers
+df.nlargest(10, 'amount')                        top 10 rows
+```
+
+
+## Group, join, reshape
+
+```python
+df.groupby('k').agg(total=('x', 'sum'), n=('id', 'nunique'))   named aggregates
+df.groupby('k')['x'].transform('sum')            group total on every row
+df.merge(d2, on='id', how='left', validate='m:1')   join and check key is unique
+df.merge(d2, how='left', indicator=True)         flag unmatched rows
+pd.concat([a, b], ignore_index=True)             stack rows
+df.pivot_table(index='r', columns='c', values='x', aggfunc='sum', margins=True)   pivot with totals
+df.melt(id_vars=['id'], var_name='metric')       wide to long
+df.x.cumsum() .pct_change() .shift(1)            running total, growth, lag
+df.x.rolling(7).mean()                           7-row moving average
+df.groupby('k')['x'].rank(ascending=False)       rank within group
+```
+
+
+## Clean, dates, export
+
+```python
+df.drop_duplicates(subset=['id'], keep='last')   dedupe
+df.dropna(subset=['id']) df.fillna({'x': 0})     handle nulls
+df.c.str.strip().str.lower()                     normalise text
+pd.to_numeric(df.c, errors='coerce')             bad values become NaN
+pd.to_datetime(df.d, errors='coerce')            parse dates
+df.d.dt.to_period('M') .dt.year .dt.day_name()   date parts
+df.set_index('d').resample('MS')['x'].sum()      monthly totals
+df.c.astype('Int64')                             integer that allows nulls
+df.to_csv('out.csv', index=False)                export
+```
+
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+## Formulas
+
+```text
+=XLOOKUP(key, keys, values, "not found")     lookup; replaces VLOOKUP
+=INDEX(vals, MATCH(key, keys, 0))            lookup in any version
+=SUMIFS(sum_rng, rng1, crit1, rng2, crit2)   conditional sum
+=COUNTIFS(rng, ">=100")                      conditional count
+=IFERROR(a / b, 0)                           fallback on error
+=TEXT(date, "yyyy-mm")                       month label
+=EOMONTH(date, 0)                            month end; -1 = previous month
+=UNIQUE(rng) =SORT(rng) =FILTER(rng, cond)   dynamic arrays
+=TRIM(CLEAN(a))                              strip stray spaces and characters
+=TEXTJOIN(", ", TRUE, rng)                   join cells
+```
+
+Excel keys: Ctrl+T make a table · Ctrl+Shift+L filters · F4 lock a reference ($A$1) · Alt N V pivot table.
+
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+## DAX essentials
+
+```text
+Total Sales = SUM(Sales[Amount])
+Paid Sales  = CALCULATE([Total Sales],
+                Sales[Status] = "Paid")
+Revenue     = SUMX(Sales, Sales[Qty] * Sales[Price])
+Margin %    = DIVIDE([Profit], [Total Sales])
+Customers   = DISTINCTCOUNT(Sales[CustomerID])
+Sales YTD   = TOTALYTD([Total Sales], 'Date'[Date])
+Sales LY    = CALCULATE([Total Sales],
+                SAMEPERIODLASTYEAR('Date'[Date]))
+YoY %       = DIVIDE([Total Sales] - [Sales LY], [Sales LY])
+% of Total  = DIVIDE([Total Sales],
+                CALCULATE([Total Sales], ALL(Product)))
+```
+
+Model rules: star schema · one marked Date table · measures before calculated columns · single-direction filters · DIVIDE instead of the slash.
+
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+## Quick reference
+
+```text
+Mean vs median                   median when skewed or with outliers
+Standard deviation               typical distance from the mean
+IQR = Q3 − Q1                    outlier: beyond 1.5 × IQR from the quartiles
+z = (x − mean) / sd              distance in standard deviations
+95% CI ≈ mean ± 1.96 × sd / √n   range for the true mean
+p-value                          chance of a result this extreme if there is no real effect; under 0.05 is the usual bar
+Correlation r                    −1 to 1; linear link, not causation
+t-test chi-square                compare two means / compare proportions
+A/B test                         fix sample size first, one change, random split, no peeking
+Simpson's paradox                a trend can reverse when groups are combined: segment first
+```
+
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+## Formulas
+
+Points are not percent: 10% to 12% is +2 percentage points, and +20%.
+
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+## Pick the right one
+
+```text
+Change over time        line
+Compare items           bar, sorted
+Parts of a whole        stacked bar or one 100% bar
+Two measures related?   scatter
+Distribution            histogram or box plot
+What moved the total    waterfall
+Items × periods         heatmap or small multiples
+One key number          big number with trend
+```
+
+Dashboard rules: one audience, one question · key number top left · bars start at zero · six colours at most · units on every axis · show the refresh time.
+
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+## Checklist
+
+- Row counts match the source
+- Keys are unique; joins did not multiply rows
+- Nulls counted and explained
+- Dates in one time zone, periods complete
+- Totals reconcile to a trusted number
+- Metric definitions written down
+- Answer first, with the number; then the evidence
+- Query or notebook saved so someone can rerun it
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+## For analysts
+
+```text
+git pull                          get the latest
+git switch -c analysis/churn-q1   new branch
+git status git diff               what changed
+git add -p                        stage piece by piece
+git commit -m "Add churn query"   save a step
+git push -u origin HEAD           publish the branch
+```
+
+Never commit raw data extracts or credentials. Add them to .gitignore.
+
+
+</Tabs.Tab>
+</Tabs>
+
+See the [Data Analyst Roadmap](/positions/data-analytics/roadmap) for what to learn at each level.

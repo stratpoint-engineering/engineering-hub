@@ -1,0 +1,168 @@
+---
+title: "Nexus: How We Build"
+---
+
+import { Tabs } from 'nextra/components'
+
+# Nexus: How We Build
+
+New to this? Read [The AI SDLC](/working-with-ai/the-ai-sdlc) first.
+
+Nexus is the tool and framework that carries every project from the client's brief to merged code. The agent is the AI that does the drafting. This page follows the [Nexus Docs, version 4](https://staging.nexus-coderstudio.pages.dev/docs#v4).
+
+Read it to know three things: where your work comes from, which command you run, and what you hand on to the next person.
+
+**The rule that never changes:** the agent drafts, a person decides.
+
+## Roles and the team workflow
+
+Developers build on the work of the product owner, the architect and the designer, so each of them has their own commands:
+
+- **Product** writes the BRD (Business Requirements Document: why the product exists, its business rules and success metrics) and the PRD (Product Requirements Document: user stories, functional requirements and acceptance criteria). Both cover the whole product.
+- **The architect** splits the product into epics (large pieces of work) and writes one ADR (Architecture Decision Record) per epic. Each technology decision is a **Choice** line. Nexus reads only those lines as the stack. The architect also writes the platform document, `docs/arch-docs/ARCH-<PROJECT>-PLATFORM-v<N>.md`: where and how the product is built, deployed and run. DevOps builds exactly what it says.
+- **The designer** adds the screens for each epic.
+- **The tech lead** turns all of it into dev tasks, one CSV file per epic.
+
+Every document has stable IDs (for example `US-001` for a user story, `DES-002` for a screen). A task lists the IDs it implements. That is how a change request reaches exactly the tasks it affects, and no others.
+
+The work goes through a pull request before anyone builds on it. CODEOWNERS (the GitHub file that names who must review which folder) decides who approves it.
+
+```mermaid
+flowchart TB
+  B["/brd · /prd · the whole product · docs/requirements/"] --> A["/architect · the epics · docs/arch-docs/app/"]
+  A --> D["/design --system · optional · docs/designs/app/"]
+  A -.->|"or copy a Claude Design / Figma Make export"| X["docs/designs/app/"]
+  D --> P{{"pull request · reviewed by CODEOWNERS"}}
+  X --> P
+  P --> S["/scaffold · tech lead · Day 0, once"]
+  S --> T["/dev-tasks-planner · tech lead · one CSV per epic"]
+  T --> E["/evaluate · /plan · /apply · /validate · developers, per task"]
+  E -.->|"later, the client asks for a change"| CR(["/change-request"])
+  CR -.->|"docs first"| B
+  CR -.->|"then only the affected tasks"| T
+  class P gate
+  class CR human
+```
+
+## Roles and commands
+
+Each person sets up their checkout once with `nexus init . --role <role>`.
+
+| Role | What `nexus init . --role …` installs | First command | Your pages |
+|---|---|---|---|
+| `developer`, including the tech lead | The developer loop, the reviewers and every command. The tech lead runs `/scaffold` once (Day 0), then plans the dev tasks with `/dev-tasks-planner`, one CSV per epic. Developers build each task with `/evaluate`, `/plan`, `/apply`, `/validate` (Day 1) | `/scaffold` (tech lead), `/evaluate` (developer) | [Tech Lead](/working-with-ai/roles/tech-lead/start-here), [Developer](/working-with-ai/roles/developer/start-here) |
+| `devops` | Every command, the reviewers, and the repo's own checks (OpenTofu, kustomize, Helm) in `AGENTS.md` → Commands. The plan shows the diff, rollout and rollback; apply changes files only; checks run again after the merge | `/evaluate` | [DevOps](/working-with-ai/roles/devops/start-here) |
+| `data` | Data engineers and data analysts: every command, the reviewers, and the repo's checks (dbt, SQL lint, notebooks run top to bottom). Success metrics (`MET-`) come from the BRD | `/evaluate` | [Data](/working-with-ai/roles/data/start-here) |
+| `product` | `/brd`, `/prd`, `/requirements`, `/change-request`, `/commit`, `/create-pr`. No code tooling | `/brd` | [Product](/working-with-ai/roles/product/start-here) |
+| `architect` | `/architect`, `/change-request`, `/commit`, `/create-pr`. No code tooling | `/architect <app>` | [Architect](/working-with-ai/roles/architect/start-here) |
+| `designer` | `/design` (optional), `/change-request`, `/commit`, `/create-pr`. No code tooling. You can also just copy a Claude Design or Figma Make export into `docs/designs/<app>/` | `/design <app>` | [Designer](/working-with-ai/roles/designer/start-here) |
+
+Leave out `--role` and the checkout keeps the role it was set up with, or `developer` on a new one.
+
+Every command runs the same way: evaluate, plan, **stop for your approval**, apply, validate. It checks the work against the project's guides (`REQUIREMENTS-GUIDE.md`, `ARCHITECTURE-GUIDE.md`, `DESIGN-GUIDE.md`), then stops. Nothing is committed until you type `/commit`, which makes the branch. `/create-pr` opens the pull request.
+
+## The docs/ folder
+
+`docs/` is where the team's work lives. Each role writes its part, and the next role builds on it. `nexus init` creates the folders with their guides and never overwrites them.
+
+```text
+docs/
+├── requirements/    ← WHAT & WHY: BRD, PRD, requirements (REQUIREMENTS-GUIDE.md)
+├── arch-docs/       ← HOW: architecture per app with ADRs, the platform document (ARCHITECTURE-GUIDE.md)
+├── designs/         ← WHAT IT LOOKS LIKE: screens and the design system (DESIGN-GUIDE.md)
+├── dev-tasks/       ← WHAT TO DO NEXT: task CSVs, one per epic
+└── change-requests/ ← written by /change-request
+```
+
+| Folder | Written by | Read by |
+|---|---|---|
+| `requirements/` | `/brd`, `/prd`, `/requirements` | `/architect`, `/design`, `/scaffold`, `/dev-tasks-planner`, `/evaluate` |
+| `arch-docs/` | `/architect`: `<app>/ARCH-…` with one ADR file per epic, and the platform document | `/scaffold`, `/dev-tasks-planner`, `/evaluate`, `/plan` |
+| `designs/` | The designer: an export copied into `<app>/`, or `/design` | `/scaffold`, `/dev-tasks-planner` |
+| `dev-tasks/` | `/dev-tasks-planner` | `/evaluate` |
+| `change-requests/` | `/change-request` (`<CR-id>.json`) | `/dev-tasks-planner cr <CR-id>` |
+
+Requirements and architecture stay in separate folders. Nexus reads everything in `docs/arch-docs/` as architecture, so a PRD placed there would be read as architecture too.
+
+## Day 0: /scaffold, once per project
+
+The tech lead runs `/scaffold` once, before anyone starts feature work. It turns the requirements, the architecture and the screens into a working app: a mock sign-in per role, every screen on mock data, and no external dependencies. It also writes Docker, CI for the system the platform document names, and `AGENTS.md`.
+
+- A product with no UI (an API, a service, a worker) needs no designs. Day 0 is then every endpoint answering from mock data.
+- In a repository that already has an app, `/scaffold` stops. Start with `/evaluate` there.
+
+It runs the same four steps as every task. Reply **go** at each stop, not `/plan` or `/apply`:
+
+```text
+/scaffold → EVALUATE → (review) → go → PLAN → (review) → go → APPLY → VALIDATE
+```
+
+Day 0 is done when the install and dev commands in `AGENTS.md` work with no credentials. Review `git diff`, then run `/commit` and `/create-pr`.
+
+## Day 1: EPAV, every task
+
+One task from the dev tasks CSV at a time. Four steps, then a code review:
+
+```text
+/evaluate <task>  →  /plan  →  /apply  →  /validate  →  /code-review  →  /commit  →  /create-pr
+```
+
+| Step | The agent | You |
+|---|---|---|
+| **E**valuate | Checks you are not behind `origin/main`. Loads the task, its requirements by trace ID, the architecture, the design and, for infrastructure, the platform document. Maps what the task touches. Recommends a branch | Make sure you understand the task. Say yes to the branch |
+| **P**lan | Writes, file by file, what will change and why, and what else is affected. No code | Read it and correct it. This is the cheapest moment to fix anything. Nothing is built until you approve |
+| **A**pply | Builds exactly the approved plan. No scope creep. Changes files only, never a live system | Read the changes as they are made. When it finds work outside the plan, it stops and asks you whether to revise the plan. Say **stop** at any time to end it |
+| **V**alidate | Runs every command in `AGENTS.md` → Commands with its exit code. Checks every acceptance criterion: PASS, FAIL or PARTIAL. Fixes every `[BLOCKER]` and `[FIX NOW]`, logs `[BACKLOG]` items. A check that could not run is reported as not run | Decide whether it is really done |
+| Code review | A separate reviewer reads the changes. It reports only | Choose which findings to fix, then run `/validate` and `/code-review` again |
+
+What the labels in a Validate report mean:
+
+| Label | Meaning |
+|---|---|
+| `[BLOCKER]` | Prevents the merge. Fixed now. A failing check is always a blocker |
+| `[FIX NOW]` | A significant issue. Fixed before the next task |
+| `[BACKLOG]` | Minor. Logged to `knowledge/retros/` for later |
+
+## Context comes first
+
+A command only works when what it reads is already in the repository. Before you run one, check its **Before you run this** box in your role's commands page.
+
+<Tabs items={['App with a UI', 'API or service, no UI', 'Infrastructure', 'Data', 'Existing project']}>
+  <Tabs.Tab>
+| Needs | Starts with |
+|---|---|
+| Requirements, architecture with Choice lines, the platform document, and designs | `/scaffold` |
+  </Tabs.Tab>
+  <Tabs.Tab>
+| Needs | Starts with |
+|---|---|
+| Requirements, architecture with Choice lines, the platform document. No designs | `/scaffold`, which builds an API shell on mock data |
+  </Tabs.Tab>
+  <Tabs.Tab>
+| Needs | Starts with |
+|---|---|
+| The platform document and the ticket | `/evaluate` on the ticket |
+  </Tabs.Tab>
+  <Tabs.Tab>
+| Needs | Starts with |
+|---|---|
+| The question or task, a defined metric, and read access to staging or a replica | `/evaluate` |
+  </Tabs.Tab>
+  <Tabs.Tab>
+| Needs | Starts with |
+|---|---|
+| The ticket, and whatever is already in `docs/` | `/evaluate`. Never `/scaffold` |
+  </Tabs.Tab>
+</Tabs>
+
+## The rules
+
+- **The engineer owns every output**, however it was produced.
+- **A plan is approved by a person** before anything is changed.
+- **A pull request is reviewed by a person** before it merges. The AI reviews come first, not instead.
+- **Files change. Live systems never do.** The pipeline applies changes after the merge.
+- **A stop is the tool working.** `[BLOCKED]` means the step cannot go on; `[ROADBLOCK]` means the task will stop later. Each names who clears it. Ask that person. Do not tell the agent to continue.
+- **A gap goes back to its owner.** Requirements to Product, decisions to the Architect, screens to the Designer. Nobody fills a gap with a guess.
+- **No secrets and no personal data in a prompt.**
+
+The full reference, with every MCP tool, skill and command: [Nexus Docs](https://staging.nexus-coderstudio.pages.dev/docs#v4).

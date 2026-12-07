@@ -1,0 +1,181 @@
+---
+title: Tech Lead - Your Commands
+---
+
+import { Callout, Tabs } from 'nextra/components'
+import { Flow } from '@/components/Flow'
+
+# Tech Lead: Your Commands
+
+Three commands are yours: `/scaffold` once, `/dev-tasks-planner` per epic, and `/pr-review` every day. You also have every developer command.
+
+<Flow steps={[
+  { name: 'Requirements, architecture, screens', detail: 'merged' },
+  '/scaffold',
+  { name: 'You run the app', kind: 'gate' },
+  '/commit and /create-pr',
+  '/dev-tasks-planner',
+  'Developers: /evaluate ...',
+  '/pr-review'
+]} />
+
+## /scaffold
+
+<Callout type="info">
+  **Before you run this**
+
+  | `/scaffold` needs | Where it must be | Written by |
+  |---|---|---|
+  | Requirements | `docs/requirements/` | Product, with `/brd`, `/prd`, `/requirements` |
+  | Architecture with ADRs, and a **Choice** line for every technology | `docs/arch-docs/<app>/` | Architect, with `/architect` |
+  | The platform document | `docs/arch-docs/` | Architect |
+  | Screens and design tokens, only when the product has a UI | `docs/designs/<app>/` | Designer |
+  | Nexus set up in your clone | `nexus init .`, then `nexus doctor` | You |
+</Callout>
+
+`/scaffold` builds Day 0: a working app on mock data, with Docker, CI, `AGENTS.md` and `knowledge/`. It runs in phases and stops between them. Reply **go** to continue.
+
+| It does | You decide | Check in the output |
+|---|---|---|
+| Reviews the documents and stops. Writes the blueprint and stops. Then writes the code and checks it | Whether its summary and its plan are right, before any code exists | It names every gap it found. It never commits |
+
+### Which project is this?
+
+<Tabs items={['App with a UI', 'API or service, no UI', 'Existing app']}>
+  <Tabs.Tab>
+All five rows above are needed. Day 0 is a working app on mock data: mock sign-in, mock data, every screen answering with its success or error state.
+  </Tabs.Tab>
+  <Tabs.Tab>
+No screens are needed. When the requirements and the architecture name no screen and the Choice lines name no frontend, `/scaffold` builds an API shell: every endpoint answers with its documented response from mock data, with mock sign-in per role and an API description.
+  </Tabs.Tab>
+  <Tabs.Tab>
+Do not run it. `/scaffold` stops on a repository that already has an app and names the files it found. Work starts with `/evaluate` on a task.
+  </Tabs.Tab>
+</Tabs>
+
+### When `/scaffold` stops
+
+| It stops because | What you do |
+|---|---|
+| The architecture has no Choice lines | Send it back to the architect. Nexus does not guess a stack |
+| The requirements name screens but there are no designs | Send it to the designer. This is not a no-UI project |
+| An endpoint has no request or response shape | Send it to the architect |
+| The repository already has an app | Start with `/evaluate` instead |
+
+## /dev-tasks-planner
+
+<Callout type="info">
+  **Before you run this**
+
+  - Day 0 is merged, on a new project.
+  - The architecture document is in `docs/arch-docs/<app>/`. Without it, the planner stops and writes nothing.
+</Callout>
+
+```text
+/dev-tasks-planner <app>
+/dev-tasks-planner cr CR-001
+```
+
+| It does | You decide | Check in the output |
+|---|---|---|
+| Writes one task list per epic in `docs/dev-tasks/`. With `cr`, re-plans only the rows a change request affects | Whether each task is small enough for one pull request and has criteria a person can test | Every requirement is covered by at least one task. Each task names its role: developer, DevOps or data |
+
+## /pr-review
+
+<Callout type="info">
+  **Before you run this**
+
+  - A pull request is open, on a branch named after its task.
+</Callout>
+
+| It does | You decide | Check in the output |
+|---|---|---|
+| Checks the pull request against the task's acceptance criteria, the requirements, the ADRs, the designs and the project's rules | Approve, or send it back with what to fix | Findings by severity. Whether the pull request does what it says it does |
+
+`/pr-review` only reports. A person approves and merges.
+
+## Also yours
+
+You have every developer command. See [Developer: Your Commands](/working-with-ai/roles/developer/commands) for `/evaluate`, `/plan`, `/apply`, `/validate`, the five reviews, `/commit` and `/create-pr`.
+
+## Quick reference
+
+Keep this part open while you work.
+
+### Day 0, start to finish
+
+```text
+nexus init .                 once, in your clone
+nexus doctor                 fix every line marked with a cross
+/scaffold                    it reviews the documents and stops
+go                           it writes the blueprint and stops
+go                           it writes the code and checks it
+```
+
+Then run the app yourself before you commit:
+
+```bash
+git status
+git diff
+```
+
+```text
+/commit
+/create-pr
+/dev-tasks-planner <app>     after Day 0 is merged
+```
+
+<Callout type="warning">
+  Reply **go** between the phases of `/scaffold`. Typing `/plan` or `/apply` starts the developer's own commands instead.
+</Callout>
+
+### Before `/scaffold`: is everything merged?
+
+| Check | Where |
+|---|---|
+| Requirements | `docs/requirements/` |
+| Architecture with ADRs and a Choice line for every technology | `docs/arch-docs/<app>/` |
+| The platform document | `docs/arch-docs/` |
+| Screens, only when there is a UI | `docs/designs/<app>/` |
+| You are on the latest `main` | `git switch main && git pull` |
+
+### What a good Day 0 looks like
+
+| Good | Not good |
+|---|---|
+| The app installs and runs with one command, with no credentials | It needs a real database or a real sign-in to start |
+| Every screen answers from mock data | Empty screens or placeholder pages |
+| Sign-in is a mock that leads to the dashboard | A real auth provider is wired in |
+| Docker and CI match the platform document | A CI tool the platform document does not name |
+| `AGENTS.md` lists the project's checks | No commands section |
+
+### After a change request
+
+```text
+/dev-tasks-planner cr CR-001
+```
+
+Only the affected tasks are re-planned. Tasks that do not trace to the change stay as they are.
+
+### Reviewing a pull request
+
+```text
+/pr-review
+```
+
+| Look at | Send back when |
+|---|---|
+| The task's acceptance criteria | A criterion has no test |
+| The diff against the plan | The change is larger than the task |
+| Findings by severity | A critical or high finding is open |
+| The checks | One says not run |
+
+### Sending gaps back
+
+| The gap is in | Goes to |
+|---|---|
+| A requirement that is missing or conflicts | Product |
+| A technology choice, an endpoint shape, the platform | Architect |
+| A screen, a state, a token | Designer |
+
+Never fill a gap with a guess so the team can keep moving. A wrong guess costs more than a day of waiting.

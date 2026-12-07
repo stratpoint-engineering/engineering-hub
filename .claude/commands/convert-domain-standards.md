@@ -17,7 +17,7 @@ Convert a completed domain standards document (following the Domain Standards Te
 
 ## Instructions
 
-You are converting a domain standards document into three Engineering Hub MDX pages. Follow these steps exactly.
+You are converting a domain standards document into three Engineering Hub pages under `src/content/stacks/[domain]/`. Follow these steps exactly.
 
 ### Step 1 — Read the source document
 
@@ -33,12 +33,14 @@ From the document title and content, determine:
 ### Step 3 — Determine target file paths
 
 ```
-src/content/[domain]/golden-paths/[stack].mdx
-src/content/[domain]/best-practices.mdx
-src/content/[domain]/code-review-checklist.mdx
+src/content/stacks/[domain]/golden-paths/[stack].mdx
+src/content/stacks/[domain]/best-practices.md
+src/content/stacks/[domain]/code-review-checklist.mdx
 ```
 
-Read all three existing files before writing to them.
+Read all three existing files before writing to them. Never write outside `src/content/stacks/`: a page anywhere else is in no menu.
+
+`best-practices.md` is plain Markdown, not MDX: tech leads copy it into projects as a Nexus rule file (`knowledge/rules/`). Keep its format: the `ALL-01..08` rules first, then stack rules with stable IDs, then the "Where these come from" and "Use these rules with Nexus" sections.
 
 ### Step 4 — Convert and write each file
 
@@ -168,7 +170,7 @@ The Stratpoint MCP tool can also scaffold this automatically — the `manifest.j
 
 ---
 
-### → `best-practices.mdx`
+### → `best-practices.md`
 
 This is a **shared domain-level page** — do not overwrite existing content. Add or update only the sections that belong to this stack's domain-specific standards.
 
@@ -180,8 +182,9 @@ Pull these sections from the source document:
 | Security Implementation | Merge into `## Security` — keep rules that apply across all stacks in the domain |
 
 **Rules:**
-- If the page already has content in a section, append the new stack's rules under a `### [Stack Name]` sub-heading
-- If the page is empty / pending, write it fresh
+- Write each rule as one bullet with a stable ID: `- **[PREFIX]-NN** [one testable sentence].` Use the prefix the page already uses (for example `WEB`, `BE`, `CLOUD`), and continue its numbering. Never renumber or reuse an existing ID
+- Put a new rule under the `## [Section Title]` it belongs to; add the section if it is missing
+- Do not change the `ALL-01..08` rules, the "Where these come from" section or the "Use these rules with Nexus" section, except to name a new source
 - Do not add stack-specific implementation details here — those belong in the golden path
 
 ---
@@ -210,7 +213,10 @@ Pull these sections from the source document:
 
 ## Step 5 — Update `_meta.js` if needed
 
-If the golden path file is new (did not exist before), check `src/content/[domain]/golden-paths/_meta.js` and add the new stack entry if it is missing.
+If the golden path file is new (did not exist before):
+- add the stack entry to `src/content/stacks/[domain]/golden-paths/_meta.js` (create it if missing)
+- make sure `src/content/stacks/[domain]/_meta.js` lists `'golden-paths'`
+- add the page to `public/llms.txt` under the domain's stack section
 
 ---
 

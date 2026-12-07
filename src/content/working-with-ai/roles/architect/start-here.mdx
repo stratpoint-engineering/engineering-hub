@@ -1,0 +1,105 @@
+---
+title: Architect - Start Here
+---
+
+import { Callout, Steps, Tabs } from 'nextra/components'
+
+# Architect: Start Here
+
+You decide how the product is built: the architecture, its epics and the platform. Designers, the tech lead and DevOps all build from what you write. You work in `docs/` and never touch code.
+
+**Do this first:** check that the product owner's BRD and PRD are merged. Without them, `/architect` stops and writes nothing.
+
+<Callout type="warning">
+  **Your Choice lines are what `/scaffold` builds from.** Every technology needs a **Choice** line. If the architecture only mentions technologies without deciding, Day 0 stops and the team waits for you.
+</Callout>
+
+## What you produce
+
+| Document | What it holds | Who builds from it |
+|---|---|---|
+| The architecture | How the product is put together, and its epics | Everyone |
+| One ADR file per epic | Each decision, with a **Choice** line and the alternatives you rejected | Tech lead, developers, the reviews |
+| The platform document | Where and how the product is built, deployed and run: one choice per area | DevOps, and the tech lead's Docker and CI |
+
+## Where you fit
+
+```mermaid
+flowchart TB
+  R["BRD and PRD<br/>merged"] --> A["/architect"]
+  A --> D["Designer<br/>screens per epic"]
+  A --> S["Tech lead<br/>/scaffold"]
+  A --> O["DevOps<br/>platform tasks"]
+  S -.->|a decision changes| C(["/change-request"])
+  C -.-> A
+  class C human
+```
+
+## Set up
+
+```bash
+uv tool install nexus-dev-toolkit
+cd my-project
+nexus init . --role architect
+nexus doctor
+```
+
+Nexus 4 is in preview. Until it is released, use the preview install in [Nexus Roles](/working-with-ai/roles#install-nexus).
+
+`--role architect` gives you only your commands: `/architect`, `/change-request`, `/commit` and `/create-pr`. No developer tools are installed.
+
+## What you receive and what you hand on
+
+<Tabs items={['New product', 'Existing product']}>
+  <Tabs.Tab>
+| | |
+|---|---|
+| You receive | The product owner's BRD and PRD, merged |
+| You start with | `/architect <app>`. It asks for the client's constraints first |
+| You hand on | The merged architecture, ADRs and platform document |
+  </Tabs.Tab>
+  <Tabs.Tab>
+| | |
+|---|---|
+| You receive | The BRD and PRD, and the code as it is |
+| You start with | `/architect <app>`. It reads the stack the code already uses and decides from the requirements |
+| You hand on | The architecture, and a list of departures for DevOps: files that use a tool the platform document does not name |
+  </Tabs.Tab>
+</Tabs>
+
+## Your transition path
+
+<Steps>
+
+### Know the rules
+
+You own the decisions. The agent drafts and checks coverage. It does not pick a technology for you. The requirements belong to the product owner: you read them and ask for changes.
+
+### Set up and run `nexus doctor`
+
+### Write one architecture with the agent
+
+Run `/architect` on a small product. Give it the client's constraints. Read its plan before you say go.
+
+### Catch a mistake
+
+Find one decision the agent made that was yours to make, or one requirement it left uncovered.
+
+### Hand it on and take the questions
+
+The tech lead's Day 0 will find gaps. They come back to you, not to the agent.
+
+### Handle a changed decision
+
+Run `/change-request` so developers are told exactly what changed.
+
+</Steps>
+
+## Next
+
+| If you want to | Go to |
+|---|---|
+| Train before your first real task | [Training](/working-with-ai/roles/architect/training) |
+| See every command, what it needs, and a quick reference | [Your Commands](/working-with-ai/roles/architect/commands) |
+| Know when the work is finished | [Done Means](/working-with-ai/roles/architect/done-means) |
+| See levels and how to grow | [Career Growth](/positions/career-growth) |

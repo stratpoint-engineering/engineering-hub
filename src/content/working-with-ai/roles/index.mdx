@@ -1,0 +1,64 @@
+---
+title: Nexus Roles
+---
+
+import { Callout } from 'nextra/components'
+import { Flow } from '@/components/Flow'
+
+# Nexus Roles
+
+A Nexus role is the part you play on a project. It is not your position or your career level.
+
+| | Your position | Your Nexus role |
+|---|---|---|
+| What it is | Your job: Web Developer, Data Engineer, DevOps Engineer | What you do on this project: Developer, Tech Lead, Architect |
+| How long it lasts | It changes when you are promoted or change discipline | It can change from one project to the next |
+| Where it is in the hub | [Your Position](/positions/career-growth) | This section |
+
+On a small project one person can hold several roles. Open each one you hold.
+
+## Which role am I?
+
+<Flow steps={[
+  { name: 'Product', detail: 'what and why' },
+  { name: 'Architect', detail: 'how it is built' },
+  { name: 'Designer', detail: 'the screens' },
+  { name: 'Tech Lead', detail: 'Day 0 and the tasks' },
+  { name: 'Developer, DevOps, Data', detail: 'one task at a time' }
+]} />
+
+| If you | Your role is | Open |
+|---|---|---|
+| Take one task at a time to a reviewed pull request | Developer | [Developer](/working-with-ai/roles/developer/start-here) |
+| Build Day 0, plan the tasks and review pull requests | Tech Lead | [Tech Lead](/working-with-ai/roles/tech-lead/start-here) |
+| Build pipelines, clusters and infrastructure | DevOps | [DevOps](/working-with-ai/roles/devops/start-here) |
+| Build pipelines for data, or turn data into answers | Data | [Data](/working-with-ai/roles/data/start-here) |
+| Decide how the product is built | Architect | [Architect](/working-with-ai/roles/architect/start-here) |
+| Design the screens | Designer | [Designer](/working-with-ai/roles/designer/start-here) |
+| Decide what gets built and why | Product | [Product](/working-with-ai/roles/product/start-here) |
+
+## The four pages in every role
+
+| Page | When you need it |
+|---|---|
+| 1. Start Here | Your first day in the role |
+| 2. Training | Before your first real task |
+| 3. Your Commands | Every time you are about to run a command |
+| 4. Done Means | Before you open a pull request |
+
+## Install Nexus
+
+Every role page uses the `nexus` command. Install it once on your computer:
+
+```bash
+uv tool install nexus-dev-toolkit
+nexus --version
+```
+
+<Callout type="warning">
+  **Nexus 4 is in preview and is not on PyPI yet.** Until it is released, the command above installs Nexus 3. To follow this hub now, set up the preview below and type `nexus4` wherever a page says `nexus`.
+</Callout>
+
+```bash
+alias nexus4="uvx --refresh --from 'git+https://github.com/rcdelacruz/nexus-dev-toolkit@v4-preview' nexus"
+```

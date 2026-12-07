@@ -1,0 +1,104 @@
+---
+title: Data - Start Here
+---
+
+import { Callout, Steps, Tabs } from 'nextra/components'
+import { Flow } from '@/components/Flow'
+
+# Data: Start Here
+
+Data engineers make the data correct, fast and recoverable. Data analysts turn it into answers people act on. Both use the same four steps developers use, on SQL, pipelines, notebooks and reports.
+
+**Do this first:** read the rule below, then set up your clone.
+
+<Callout type="error">
+  **Read staging or a read replica. Never production.** Queries in your checks and tasks only read, and never from production, unless someone with the right to decide says so. The agent writes changes as files. It does not run a migration or a write against a shared database.
+</Callout>
+
+## What you do
+
+<Tabs items={['Data engineering', 'Data analytics']}>
+  <Tabs.Tab>
+| You work on | With |
+|---|---|
+| Models, migrations, pipelines, backups and performance | `/evaluate`, `/plan`, `/apply`, `/validate` |
+| The data model, retention and backups in the architecture | Reviewing what `/architect` produces |
+| Schemas, migrations and queries before they merge | `/database-review` |
+  </Tabs.Tab>
+  <Tabs.Tab>
+| You work on | With |
+|---|---|
+| Questions, metric definitions, queries, notebooks, reports and dashboards | `/evaluate`, `/plan`, `/apply`, `/validate` |
+| Every success metric the business sets: what is counted, over what period, from which data | Sitting with the product owner at `/brd` |
+| An answer that states the question, the number, the definition and the caveats | `/validate` |
+  </Tabs.Tab>
+</Tabs>
+
+## You start at the requirements
+
+Your work begins before any code. Every success metric gets an ID, such as `MET-001`, when the business requirements are written. It says what is counted and which data measures it. If nothing records that data, the metric becomes an open question with an owner.
+
+<Flow steps={[
+  { name: '/brd', detail: 'you define the metrics' },
+  { name: '/prd', detail: 'the data becomes a requirement' },
+  { name: '/architect', detail: 'you review the data model' },
+  { name: 'Data tasks', detail: 'cite the metric' },
+  '/evaluate to /validate'
+]} />
+
+## Set up
+
+```bash
+uv tool install nexus-dev-toolkit
+cd my-repo
+nexus init . --role data
+nexus doctor
+```
+
+Nexus 4 is in preview. Until it is released, use the preview install in [Nexus Roles](/working-with-ai/roles#install-nexus).
+
+`--role data` installs every command and the reviewers. It also writes the checks your repository calls for, such as dbt, SQL lint, notebooks, ruff and pytest, into `AGENTS.md` under **Commands**.
+
+## What you receive and what you hand on
+
+| | In a product team | On your own data repository |
+|---|---|---|
+| You receive | A seat with the product owner when the requirements are written, then data tasks from the tech lead | A question or a task, and read access to staging or a replica |
+| You start with | Defining the metrics, then `/evaluate` on a task | `/evaluate "the question or task"` |
+| You hand on | A reviewed pull request | A reviewed pull request: the query, notebook or change, as files |
+
+## Your transition path
+
+<Steps>
+
+### Know the rules
+
+You own what you ship. A person approves every plan and every pull request. No secrets and no personal data go into a prompt.
+
+### Set up and run `nexus doctor`
+
+### Do one small task with EPAV
+
+A slow query, or one figure for a report. Read the plan's assumptions before you approve.
+
+### Catch a mistake
+
+Run it twice and compare. Find one place the agent's number or query was wrong, and record it.
+
+### Run the whole flow
+
+Your labs and capstone in the portal. See [Training](/working-with-ai/roles/data/training).
+
+### Use it on a project, then teach it
+
+</Steps>
+
+## Next
+
+| If you want to | Go to |
+|---|---|
+| Train before your first real task | [Training](/working-with-ai/roles/data/training) |
+| See every command, what it needs, and a quick reference | [Your Commands](/working-with-ai/roles/data/commands) |
+| Know when the work is finished | [Done Means](/working-with-ai/roles/data/done-means) |
+| See the roadmap and cheat sheet for a Data Engineer | [Data Engineer](/positions/data-engineering/roadmap) |
+| See the roadmap and cheat sheet for a Data Analyst | [Data Analyst](/positions/data-analytics/roadmap) |

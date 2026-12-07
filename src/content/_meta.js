@@ -1,11 +1,7 @@
 export default {
-  index: 'Home',
-  'engineering-principles': 'Engineering Principles',
-  'ai-sdlc-framework': 'AI SDLC Framework',
-  web: 'Web',
-  mobile: 'Mobile',
-  backend: 'Backend',
-  data: 'Data',
-  cloud: 'Cloud',
-  'ai-ml': 'AI / ML'
+  index: 'Start Here',
+  engineering: '1. Engineering at Stratpoint',
+  positions: '2. Your Position',
+  stacks: '3. Your Stack',
+  'working-with-ai': '4. Working With AI'
 }

@@ -1,0 +1,6 @@
+# Dependencies allowed to run their install scripts.
+# pnpm 11 and later stop the install with ERR_PNPM_IGNORED_BUILDS for any not listed here.
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true

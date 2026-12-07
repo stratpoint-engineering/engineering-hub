@@ -1,0 +1,163 @@
+---
+title: Data Engineer Cheat Sheet
+---
+
+import { Tabs } from 'nextra/components'
+
+# Data Engineer: Cheat Sheet
+
+The commands and patterns you reach for most. Every block has a Copy button.
+
+<Tabs items={['SQL for pipelines', 'Python', 'dbt', 'Airflow', 'Kafka', 'Linux', 'Git']}>
+<Tabs.Tab>
+
+```sql
+-- Upsert: safe to run twice
+INSERT INTO dim_customer (id, name, updated_at)
+VALUES (1, 'Ana', now())
+ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, updated_at = now();
+
+-- Load only what is new
+SELECT * FROM src WHERE updated_at > (SELECT COALESCE(MAX(updated_at), '1970-01-01') FROM tgt);
+
+-- Latest row per key
+SELECT * FROM (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY id ORDER BY updated_at DESC) AS rn FROM src
+) t WHERE rn = 1;
+
+-- Find duplicates
+SELECT id, COUNT(*) FROM t GROUP BY id HAVING COUNT(*) > 1;
+
+-- Read the plan before you add an index
+EXPLAIN ANALYZE SELECT ...;
+CREATE INDEX CONCURRENTLY idx_appt_doctor_start ON appointment (doctor_id, starts_at);
+```
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+```python
+import pandas as pd
+from pathlib import Path
+
+df = pd.read_csv(path, dtype={"id": "string"}, parse_dates=["created_at"])
+df = pd.read_parquet(path)
+for chunk in pd.read_csv(path, chunksize=100_000): ...     # large files
+
+df.to_parquet(out, index=False)
+df.to_sql("orders", engine, if_exists="append", index=False, method="multi")
+
+# Validate before you load
+assert df["id"].is_unique
+assert df["amount"].ge(0).all()
+assert df["created_at"].notna().all()
+
+import logging
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+log = logging.getLogger(__name__)
+log.info("loaded %d rows", len(df))
+```
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+```bash
+dbt parse                       # no warehouse needed
+dbt build --select staging+     # run and test a model and everything after it
+dbt run --select orders
+dbt test --select orders
+dbt build --target staging      # never production from your laptop
+dbt docs generate
+# schema.yml tests: unique, not_null, accepted_values, relationships
+```
+
+```sql
+-- models/orders.sql
+{{ config(materialized='incremental', unique_key='id') }}
+select * from {{ ref('stg_orders') }}
+{% if is_incremental() %}
+where updated_at > (select max(updated_at) from {{ this }})
+{% endif %}
+```
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+```python
+from airflow.decorators import dag, task
+from datetime import datetime
+
+@dag(schedule="@daily", start_date=datetime(2026, 1, 1), catchup=False,
+     default_args={"retries": 2})
+def nightly_sales():
+    @task
+    def extract(ds=None): ...        # ds is the run date: use it, not today()
+    @task
+    def load(rows): ...
+    load(extract())
+
+nightly_sales()
+
+# airflow dags test nightly_sales 2026-01-01
+# airflow tasks test nightly_sales extract 2026-01-01
+# Rule: a task run twice for the same date gives the same result.
+```
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+```bash
+kafka-topics.sh --bootstrap-server localhost:9092 --list
+kafka-topics.sh --bootstrap-server localhost:9092 --create --topic orders --partitions 3
+kafka-topics.sh --bootstrap-server localhost:9092 --describe --topic orders
+
+kafka-console-producer.sh --bootstrap-server localhost:9092 --topic orders
+kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic orders --from-beginning --group demo
+
+kafka-consumer-groups.sh --bootstrap-server localhost:9092 --describe --group demo   # lag
+
+# Same key, same partition, kept in order.
+# A consumer can see a message twice: make the handler safe to repeat.
+# A message that cannot be processed goes to a dead-letter topic, not dropped.
+```
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+```bash
+ls -lah ; du -sh * ; df -h              # files and disk
+tail -f app.log ; grep -rn "ERROR" logs/
+head -5 file.csv ; wc -l file.csv ; cut -d, -f1,3 file.csv | sort | uniq -c
+chmod 640 file ; chown app:app file
+ps aux | grep python ; top ; kill <pid>
+
+systemctl status myjob ; journalctl -u myjob -f
+crontab -e          # 0 2 * * *  /opt/jobs/nightly.sh   runs at 02:00 every day
+
+ssh user@host ; scp file user@host:/tmp/
+set -euo pipefail   # first line of every shell script: stop on any error
+```
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+```bash
+git switch -c feat/BOOK-001-free-slots   # new branch for one task
+git status                                # what changed
+git add -p                                # stage piece by piece
+git commit -m "feat(booking): show free slots"
+git push -u origin HEAD
+
+git switch main && git pull               # latest main
+git rebase main                           # replay your work on it
+git stash ; git stash pop                 # park and restore
+git log --oneline -10
+git diff main                             # everything on your branch
+git restore path/to/file                  # discard a change
+git revert <commit>                       # undo with a new commit
+```
+
+</Tabs.Tab>
+</Tabs>
+
+See the [Data Engineer Roadmap](/positions/data-engineering/roadmap) for what to learn at each level.

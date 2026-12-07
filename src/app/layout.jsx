@@ -3,7 +3,6 @@ import { Head } from 'nextra/components'
 import { getPageMap } from 'nextra/page-map'
 import { GeistMono } from 'geist/font/mono'
 import { Inter } from 'next/font/google'
-import AuthButton from '@/components/AuthButton'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -17,7 +16,7 @@ export const metadata = {
   title: {
     template: '%s — Stratpoint Engineering Hub'
   },
-  description: 'Stratpoint Engineering Hub — guidelines, golden paths, and best practices for every engineering domain.',
+  description: 'Stratpoint Engineering Hub — how we work, roadmaps and cheat sheets for each position, standards for each stack, and how we build with AI.',
   applicationName: 'Engineering Hub',
   icons: {
     icon: '/stratpoint_icon.svg',
@@ -40,7 +39,7 @@ const Logo = () => (
 )
 
 export default async function RootLayout({ children }) {
-  const navbar = <Navbar logo={<Logo />}><AuthButton /></Navbar>
+  const navbar = <Navbar logo={<Logo />} />
   const pageMap = await getPageMap()
 
   return (

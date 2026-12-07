@@ -1,0 +1,135 @@
+---
+title: Mobile Developer Cheat Sheet
+---
+
+import { Tabs } from 'nextra/components'
+
+# Mobile Developer: Cheat Sheet
+
+The commands and patterns you reach for most. Every block has a Copy button.
+
+<Tabs items={['React Native', 'Flutter', 'State and data', 'Build and release', 'Device checks', 'Git']}>
+<Tabs.Tab>
+
+```tsx
+npx create-expo-app@latest my-app
+npx expo start                      # run; press i or a for a simulator
+npx expo install expo-secure-store  # install a matching version
+
+<View style={{ flex: 1, padding: 16, gap: 12 }}>
+  <Text>Hello</Text>
+  <Pressable onPress={save}><Text>Save</Text></Pressable>
+</View>
+
+<FlatList data={items} keyExtractor={i => i.id}
+  renderItem={({ item }) => <Row item={item} />} />
+
+// Expo Router: files are routes
+app/index.tsx          /
+app/(tabs)/_layout.tsx tab bar
+app/user/[id].tsx      /user/:id
+router.push('/user/42')
+```
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+```dart
+flutter create my_app
+flutter run                 # r hot reload, R hot restart
+flutter pub add go_router
+flutter analyze ; dart format .
+flutter test
+
+class Counter extends StatefulWidget { ... }
+setState(() => count++);
+
+Column(children: [Text('Hello'), ElevatedButton(onPressed: save, child: Text('Save'))])
+ListView.builder(itemCount: items.length, itemBuilder: (context, i) => Row(items[i]))
+
+final router = GoRouter(routes: [
+  GoRoute(path: '/', builder: (c, s) => const Home()),
+  GoRoute(path: '/user/:id', builder: (c, s) => User(id: s.pathParameters['id']!)),
+]);
+context.go('/user/42');
+```
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+```ts
+// Server data: TanStack Query
+const { data, isLoading, error } = useQuery({ queryKey: ['user', id], queryFn: () => getUser(id) })
+const mutation = useMutation({ mutationFn: saveUser, onSuccess: () => queryClient.invalidateQueries({ queryKey: ['user'] }) })
+
+// App state: Zustand
+const useCart = create<Cart>(set => ({ items: [], add: item => set(s => ({ items: [...s.items, item] })) }))
+
+// Secrets: never AsyncStorage or SharedPreferences
+await SecureStore.setItemAsync('token', token)   // Keychain / KeyStore
+
+// Rules
+// State flows one way. State is immutable. Loading, empty and error are states too.
+```
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+```bash
+# Expo
+eas build --platform ios --profile preview
+eas build --platform android --profile production
+eas submit --platform ios
+eas update --branch production --message "fix: login"   # over-the-air update
+
+# Flutter
+flutter build apk --release
+flutter build appbundle
+flutter build ipa
+
+# Versioning
+# version: user-facing, 1.4.0      build number: goes up on every upload
+
+# Before a store release
+# crash-free sessions above 99.5%   cold start under 2 seconds   staged rollout on
+```
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+```text
+Small phone and large phone
+Light mode and dark mode
+Largest system font size
+Screen reader on: VoiceOver (iOS), TalkBack (Android)
+Slow network and no network
+App sent to the background and brought back
+Permission denied: camera, location, notifications
+Rotate the device
+Low battery mode
+A fresh install, and an upgrade from the last release
+```
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+```bash
+git switch -c feat/BOOK-001-free-slots   # new branch for one task
+git status                                # what changed
+git add -p                                # stage piece by piece
+git commit -m "feat(booking): show free slots"
+git push -u origin HEAD
+
+git switch main && git pull               # latest main
+git rebase main                           # replay your work on it
+git stash ; git stash pop                 # park and restore
+git log --oneline -10
+git diff main                             # everything on your branch
+git restore path/to/file                  # discard a change
+git revert <commit>                       # undo with a new commit
+```
+
+</Tabs.Tab>
+</Tabs>
+
+See the [Mobile Developer Roadmap](/positions/mobile/roadmap) for what to learn at each level.

@@ -1,0 +1,167 @@
+---
+title: DevOps - Your Commands
+---
+
+import { Callout, Tabs } from 'nextra/components'
+import { Flow } from '@/components/Flow'
+
+# DevOps: Your Commands
+
+The task loop is the same as a developer's. What changes is what each step reads and what it must show you: the diff, the rollout and the rollback.
+
+<Flow steps={[
+  { any: ['Platform document', { name: 'Ticket or incident', kind: 'human' }] },
+  '/evaluate',
+  '/plan',
+  { name: 'You approve the plan', kind: 'gate' },
+  { name: '/apply', detail: 'files only' },
+  '/validate',
+  '/deployment-review',
+  '/commit and /create-pr',
+  { name: 'Pipeline applies', detail: 'after the merge' }
+]} />
+
+## The platform document comes first
+
+<Callout type="info">
+  **Before you run any infrastructure command**
+
+  The platform document is in `docs/arch-docs/`. The architect writes it, one file per product. Your commands read it before anything else.
+</Callout>
+
+| It holds | What it means for you |
+|---|---|
+| One choice per area: hosting, region, source control and CI, container registry, deployment method, infrastructure as code, secrets, database and backups, networking, observability, access | Only these tools. If it says GitLab CI, the plan writes a GitLab CI file, even when another tool would be easier |
+| Whether each choice is the client's or the architect's | You can see why a choice is there. If it is wrong, tell the architect. Do not change it in the code |
+| Environments and the pipeline | Your platform tasks |
+| Open questions with an owner | A task that needs an open choice is blocked. The plan writes the question for the architect. It never picks |
+
+A file that uses a tool the document does not name is a **departure**. `/validate` stops on a departure in a file your task changed, and the deployment review reports it as critical.
+
+## The task loop
+
+| Command | Before you run this | It does | Check in the output |
+|---|---|---|---|
+| `/evaluate` | The platform document exists. You have a task ID or a ticket | Reads the platform document, then what runs where. Read-only | What is affected, and every blocker with its owner |
+| `/plan` | `/evaluate` has finished | Writes the diff, the rollout and the rollback. No change yet | You can undo it. The rollback is written, not implied |
+| `/apply` | You approved the plan | Changes files only | Nothing ran against a live system |
+| `/validate` | `/apply` has finished | Runs your repository's checks from `AGENTS.md` | Every check ran. A check it could not run says **not run** |
+
+```text
+/evaluate PLAT-001
+/evaluate "the worker restarts every few minutes"
+/plan
+/apply
+/validate
+```
+
+## Your reviews
+
+| Command | Use it for |
+|---|---|
+| `/deployment-review` | Docker, CI, Kubernetes, infrastructure code. Also the scaffold's Docker and CI on a new project |
+| `/monitoring-review` | Logs, metrics, alerts, tracing |
+| `/performance-review` | Resource use and slow paths |
+| `/database-review` | Schemas, migrations, backups |
+
+Reviews only report. You decide which findings to fix.
+
+## Blockers
+
+Every step ends with **Blockers**. Each line says who clears it and whether it was checked.
+
+| Marker | Meaning | What you do |
+|---|---|---|
+| `[BLOCKED]` | This step cannot go on until it is cleared | Ask the person it names |
+| `[ROADBLOCK]` | The step can go on, but the task cannot reach Done until it is cleared | Ask for it now |
+
+## Commit and pull request
+
+`/commit` and `/create-pr` each show what they will do and wait for your yes. The pipeline applies the change after a person merges it.
+
+## Quick reference
+
+Keep this part open while you work.
+
+### One change, start to finish
+
+```text
+/evaluate PLAT-001        read the platform document and what runs where
+/plan                     the diff, the rollout and the rollback
+/apply                    files only
+/validate                 your repository's checks
+/deployment-review        fix what matters, then /validate again
+/commit
+/create-pr                the pipeline applies after the merge
+```
+
+### What to read in each output
+
+| Step | Read this | Stop if |
+|---|---|---|
+| `/evaluate` | What is affected, Blockers | The platform document is missing, or a choice is still an open question |
+| `/plan` | The diff, the rollout, the rollback | There is no rollback, or it uses a tool the platform document does not name |
+| `/apply` | Files changed | Anything ran against a live system |
+| `/validate` | Each check and its result | A check says **not run**, or a departure is reported |
+
+### Setup
+
+```bash
+uv tool install nexus-dev-toolkit
+nexus init . --role devops
+nexus doctor
+```
+
+### Checks Nexus writes into AGENTS.md
+
+`nexus init . --role devops` reads your repository and writes the checks it finds. These only read or build locally. Nothing here applies or deploys.
+
+<Tabs items={['OpenTofu', 'Kubernetes', 'Helm', 'All files']}>
+  <Tabs.Tab>
+```bash
+tofu fmt -check -recursive .
+tofu -chdir=infra/tofu/envs/<env> init -backend=false -input=false
+tofu -chdir=infra/tofu/envs/<env> validate
+```
+  </Tabs.Tab>
+  <Tabs.Tab>
+```bash
+kubectl kustomize --enable-helm <dir>
+```
+  </Tabs.Tab>
+  <Tabs.Tab>
+```bash
+helm lint charts/<chart>
+```
+  </Tabs.Tab>
+  <Tabs.Tab>
+```bash
+uvx pre-commit run --all-files
+```
+  </Tabs.Tab>
+</Tabs>
+
+An existing **Commands** section in `AGENTS.md` is never touched. It is your team's.
+
+### Reading a blocker line
+
+```text
+Blockers: [BLOCKED] Production hosting is not decided (OQ-P1) - no production stage can be built - clears it: architect - checked: load_platform
+          [ROADBLOCK] read access to staging - needed to verify after the merge - clears it: platform team - ask now - not checked
+```
+
+| Part | Meaning |
+|---|---|
+| `[BLOCKED]` or `[ROADBLOCK]` | Stops this step, or stops the task from reaching Done |
+| clears it | Who to ask |
+| checked or not checked | Whether it was verified with a command |
+
+### Never
+
+<Callout type="error">
+  - Never let the agent apply, deploy or write to a live system.
+  - Never paste a secret, key or token into the agent.
+  - Never change a platform choice in the code. Tell the architect.
+  - Never approve a plan with no rollback.
+  - Never tell the agent to continue past `[BLOCKED]`.
+</Callout>
