@@ -1,0 +1,120 @@
+---
+title: Security
+---
+
+import { Callout, Tabs } from 'nextra/components'
+import { Flow } from '@/components/Flow'
+
+# Security
+
+Security is not a phase at the end, and it is not only the security team's job. Every engineer builds it in, at every step, on every project. This page is what every engineer at Stratpoint needs to know. Your stack's own rules are at the end.
+
+## Security in every step
+
+<Flow steps={[
+  { name: 'Requirements', detail: 'what must be protected' },
+  { name: 'Architecture', detail: 'how it could be attacked' },
+  { name: 'Build', detail: 'secure by default' },
+  { name: 'Test', detail: 'the pipeline scans' },
+  { name: 'Review', detail: 'a person checks', kind: 'gate' },
+  { name: 'Operate', detail: 'watch and respond' }
+]} />
+
+| Step | What you do for security |
+|---|---|
+| Requirements | Classify the data the product handles. Write down who may do what, and the client's rules that apply |
+| Architecture | Ask how each part could be attacked or misused (a threat model), and decide the controls. Record them as decisions |
+| Build | Follow the habits below. Use the framework's own protections instead of writing your own |
+| Test | The security scans run on every task and every push, with the security acceptance criteria. A failing scan stops the merge |
+| Review | The reviewer goes through the security part of your stack's checklist |
+| Operate | Log security events, watch for alerts, and patch. Follow the incident steps when something goes wrong |
+
+## Six habits
+
+These cover most of what goes wrong.
+
+| Habit | What it means in practice |
+|---|---|
+| **Never trust input** | Validate everything that comes from outside (forms, APIs, files, headers, other services) against a schema, on the server. Use parameterised queries, never string-built SQL. Encode output for where it goes: HTML, URL or JSON |
+| **Least privilege** | Every user, service and token gets the smallest access it needs, and nothing by default. Check permissions on the server for every request, not only in the UI |
+| **Secrets stay out of code** | Passwords, keys and tokens live in a secrets manager or the platform's secret store. Never in code, a commit, a log, a ticket or a chat |
+| **Protect data by its class** | Know the class of the data you touch (below). Encrypt it in transit and at rest. Keep only what is needed, for as long as it is needed |
+| **Know your dependencies** | Every package is code you ship. Add one only when needed, pin its version, and keep it patched. Check that a package really exists and is the one you meant before you install it |
+| **Fail safe** | An error never shows a stack trace, a query or a secret to the user. When a check cannot decide, the answer is no |
+
+## Data classification
+
+Every piece of data has one of four classes. The class decides how you handle it.
+
+| Class | Examples | How you handle it |
+|---|---|---|
+| Public | Marketing pages, published documentation | No restriction |
+| Internal | Internal guides, project plans | Stratpoint and the client team only |
+| Confidential | Client source code, business data, contracts | Need-to-know access, encrypted in transit and at rest |
+| Restricted | Personal data, health data, card data, credentials | The strictest controls: minimum access, encrypted, masked in logs and in test data, retention defined |
+
+Personal data is protected by law: the Philippine Data Privacy Act, and the client's own regulations, such as GDPR, HIPAA or PCI DSS. Never copy production personal data to a laptop or a test environment. Use masked or generated data.
+
+## The most common risks
+
+The [OWASP Top 10:2025](https://owasp.org/Top10/2025/) lists the risks that cause most breaches in web applications. Know what each one looks like in your code.
+
+| # | Risk | What it looks like | What prevents it |
+|---|---|---|---|
+| A01 | Broken Access Control | A user opens another user's record by changing an ID in the URL | Check ownership and permissions on the server, for every request |
+| A02 | Security Misconfiguration | Debug mode in production, default passwords, an open storage bucket | Secure defaults in infrastructure as code, reviewed like code |
+| A03 | Software Supply Chain Failures | A compromised or fake package, an unpinned build tool | Pinned versions, a lockfile, dependency scanning in the pipeline |
+| A04 | Cryptographic Failures | Passwords stored with a fast hash, data sent over plain HTTP | TLS everywhere, a slow password hash (Argon2, bcrypt), the platform's key management |
+| A05 | Injection | User input pasted into SQL, a shell command or HTML | Parameterised queries, output encoding, schema validation |
+| A06 | Insecure Design | No limit on password reset attempts, by design | A threat model at the architecture step |
+| A07 | Authentication Failures | Weak sessions, no lockout, no multi-factor sign-in where it matters | A proven identity provider or framework, never your own |
+| A08 | Software or Data Integrity Failures | An unsigned update, trusting data that can be tampered with | Signed artifacts, verified sources, integrity checks |
+| A09 | Security Logging and Alerting Failures | A breach nobody notices for months | Log security events, and alert on them |
+| A10 | Mishandling of Exceptional Conditions | An error that skips a permission check, or leaks details | Fail safe: deny on error, and show the user a generic message |
+
+## In the pipeline
+
+Every project's pipeline runs these checks on every push, and a failure stops the merge.
+
+| Check | What it finds | Examples |
+|---|---|---|
+| Static analysis (SAST) | Risky code: injection, weak crypto, unsafe calls | SonarQube, Semgrep, ESLint security rules |
+| Dependency scanning (SCA) | Packages with known vulnerabilities | Snyk, Dependabot |
+| Secret scanning | Keys and passwords in code or history | Gitleaks, GitHub secret scanning |
+| Container and infrastructure scanning | Vulnerable images, insecure cloud settings | Trivy, Checkov |
+| Dynamic testing (DAST) | Weaknesses in the running app | OWASP ZAP, Burp Suite |
+
+Your project's platform document names the tools it uses.
+
+## When something goes wrong
+
+<Callout type="error">
+  **A secret was committed, or you see something that looks like a breach:** stop, and tell your tech lead at once. Do not try to hide it or fix it quietly. Speed matters more than blame.
+</Callout>
+
+- **A leaked secret is a compromised secret.** Revoke or rotate it first. Removing it from the code or the git history comes after, and is not enough on its own.
+- **An incident goes through six steps:** detect, analyse, contain, remove the cause, recover, and learn. The lessons become rules, so it does not happen twice.
+
+## Your stack's security rules
+
+Each stack turns these ideas into rules that reviewers check on every pull request:
+
+<Tabs items={['Web', 'Mobile', 'Backend', 'Data', 'Cloud', 'AI / ML']}>
+  <Tabs.Tab>[Web best practices](/stacks/web/best-practices): WEB-10 to WEB-12, and the Security part of the [Web review checklist](/stacks/web/code-review-checklist).</Tabs.Tab>
+  <Tabs.Tab>[Mobile best practices](/stacks/mobile/best-practices): MOBILE-06 to MOBILE-08, and the Security part of the [Mobile review checklist](/stacks/mobile/code-review-checklist).</Tabs.Tab>
+  <Tabs.Tab>[Backend best practices](/stacks/backend/best-practices): BE-07 to BE-17, and the Security part of the [Backend review checklist](/stacks/backend/code-review-checklist).</Tabs.Tab>
+  <Tabs.Tab>[Data best practices](/stacks/data/best-practices): DATA-10 to DATA-12, and Governance and security in the [Data review checklist](/stacks/data/code-review-checklist).</Tabs.Tab>
+  <Tabs.Tab>[Cloud best practices](/stacks/cloud/best-practices): CLOUD-06 and CLOUD-07, and the [Cloud review checklist](/stacks/cloud/code-review-checklist).</Tabs.Tab>
+  <Tabs.Tab>[AI / ML best practices](/stacks/ai-ml/best-practices): AIML-07 and AIML-08 on data and privacy.</Tabs.Tab>
+</Tabs>
+
+Every project also follows **ALL-06**: no password, key, token or personal data in code, commits, logs or agent sessions.
+
+## Learn more
+
+- [OWASP Top 10:2025](https://owasp.org/Top10/2025/): the risks, with examples and prevention.
+- [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/): short, practical guides by topic.
+
+<Callout type="info">
+  **Working with an AI agent?** How Nexus checks security on every task, and the risks an agent brings, are in [Security With AI](/working-with-ai/security-with-ai).
+</Callout>

@@ -13,6 +13,7 @@ Pages are MDX or Markdown. Each link below is the raw file.
 - [Engineering Principles](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/engineering/engineering-principles.mdx): These principles are not aspirational slogans — they are the behaviors we hold each other to in code reviews, architecture discussions, and day-to-day engineering work.
 - [How a Project Runs](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/engineering/how-a-project-runs.mdx): Every project, large or small, moves through the same life cycle. Know where you are in it, what you receive, and what you hand on.
 - [Code Review and Quality](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/engineering/code-review-and-quality.mdx): Quality is not a phase at the end. It is built in by the author, checked by the pipeline, and confirmed by a teammate.
+- [Security](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/engineering/security.mdx): Security is not a phase at the end, and it is not only the security team's job. Every engineer builds it in, at every step, on every project.
 - [Working With Clients](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/engineering/working-with-clients.mdx): The client is our partner. We work in the open, we write things down, and we say so when we do not know.
 
 ## 2. Your position
@@ -79,6 +80,7 @@ Pages are MDX or Markdown. Each link below is the raw file.
 - [The AI SDLC](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/working-with-ai/the-ai-sdlc.mdx): Start with what you already know. Then see the one thing that changes.
 - [Our Position on AI](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/working-with-ai/our-position-on-ai.mdx): We build with AI, and the engineer stays responsible.
 - [Nexus: How We Build](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/working-with-ai/how-we-build.mdx): New to this? Read The AI SDLC first.
+- [Security With AI](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/working-with-ai/security-with-ai.mdx): Working with an AI agent changes how security is checked, and adds risks of its own. The security concepts every engineer needs, with or without AI, are in Security.
 - [Training](https://raw.githubusercontent.com/stratpoint-engineering/engineering-hub/main/src/content/working-with-ai/training.mdx): You learn to work with an AI agent by doing it: labs first, then a capstone, on your own laptop, through the portal.
 
 ## 4. Working with AI: Nexus roles

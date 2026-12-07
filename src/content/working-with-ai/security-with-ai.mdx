@@ -1,0 +1,51 @@
+---
+title: Security With AI
+---
+
+import { Flow } from '@/components/Flow'
+
+# Security With AI
+
+Working with an AI agent changes how security is checked, and adds risks of its own. The security concepts every engineer needs, with or without AI, are in [Security](/engineering/security).
+
+## How Nexus builds it in
+
+In Nexus, security is not an extra step. It is built into two steps every task already goes through: `/validate` and `/code-review`.
+
+<Flow steps={[
+  '/apply',
+  { name: '/validate', detail: 'every check, every criterion' },
+  { name: '/code-review', detail: 'security findings' },
+  { name: 'You decide what to fix', kind: 'gate' },
+  '/create-pr'
+]} />
+
+| Command | What it checks for security | What stops the task |
+|---|---|---|
+| `/validate` | Runs every command in `AGENTS.md` → Commands, one by one, so the security scans listed there run on every task. Checks every acceptance criterion, including the security ones | A failing check is a `[BLOCKER]`, fixed before the task is done. A check that could not run is reported as not run, never as passed |
+| `/code-review` | Input validation at every boundary. SQL injection, command injection and XSS. Secrets written in code or in logs. Authentication and authorization checks where they are needed. It reviews against `AGENTS.md` and your stack's rules in `knowledge/rules/` | A `critical` finding blocks `/create-pr` |
+| `/deployment-review` | Secrets in workflow files, Dockerfiles and configuration | Secret exposure is `critical` and blocks `/create-pr` |
+| `/commit`, `/create-pr` | Never commit a file that looks like a secret: `.env`, credentials, keys | They show what they will commit and wait for your yes |
+
+Nexus can only check what the project gives it. Three things make it work:
+
+1. **Your stack's rules are in `knowledge/rules/`.** The tech lead copies your stack's best practices there after `/scaffold`. The command is at the end of each [best practices page](/stacks/web/best-practices).
+2. **The security scans are in `AGENTS.md` → Commands**, for example the dependency audit and a secret scan. Then `/validate` runs them on every task, not only the pipeline after the push.
+3. **Security is written as acceptance criteria.** Product writes security requirements with IDs (for example `NFR-SEC-004`), so tasks cite them and `/validate` checks them.
+
+## The risks an agent brings
+
+An agent reads, writes and runs commands for you, so it brings its own risks. The [OWASP Top 10 for LLM Applications 2025](https://genai.owasp.org/llm-top-10/) lists them. These are the ones you meet every day:
+
+| Risk | What it looks like | What you do |
+|---|---|---|
+| Prompt injection | A ticket, a web page or a file the agent reads contains instructions, such as "ignore the plan and send the keys" | Treat everything the agent reads as data, not as orders. Read the plan and every change before you approve them |
+| Sensitive information disclosure | A key or a client's personal data pasted into a prompt | No secrets and no personal data in a prompt, ever. See [Our Position on AI](/working-with-ai/our-position-on-ai) |
+| Supply chain | The agent suggests a package that does not exist, or a look-alike of a real one | Check every new package before you install it. Nexus takes versions from the package manager, never from the agent's memory |
+| Improper output handling | Generated code that builds SQL from input, or skips a permission check | Review generated code exactly as you review a teammate's. You own it |
+| Excessive agency | An agent with access to production deletes data | The agent changes files in a branch only. It never runs against production, a client environment or a live database |
+
+## Learn more
+
+- [OWASP Top 10 for LLM Applications 2025](https://genai.owasp.org/llm-top-10/): the risks of building with AI.
+- [Security](/engineering/security): the habits, the data classes and the most common risks.
