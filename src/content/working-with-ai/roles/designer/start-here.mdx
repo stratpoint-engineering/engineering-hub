@@ -3,6 +3,7 @@ title: Designer - Start Here
 ---
 
 import { Callout, Steps, Tabs } from 'nextra/components'
+import { Flow } from '@/components/Flow'
 
 # Designer: Start Here
 
@@ -40,13 +41,14 @@ Put one folder or one zip per app in `docs/designs/<app>/`.
 
 ## Where you fit
 
-```mermaid
-flowchart LR
-  A["Architect<br/>epics"] --> D["You<br/>screens per epic"]
-  D --> S["Tech lead<br/>/scaffold builds from them"]
-  S -.->|a screen changes| C["/change-request"]
-  C -.-> D
-```
+<Flow
+  steps={[
+    { name: 'Architect', detail: 'epics' },
+    { name: 'You', detail: 'screens per epic' },
+    { name: 'Tech lead', detail: '/scaffold builds from them' }
+  ]}
+  loop={{ when: 'A screen changes', via: '/change-request', to: 'your screens' }}
+/>
 
 ## Set up
 

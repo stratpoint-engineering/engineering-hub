@@ -3,6 +3,7 @@ title: How a Project Runs
 ---
 
 import { Callout, Tabs } from 'nextra/components'
+import { LifecycleLoop } from '@/components/LifecycleLoop'
 
 # How a Project Runs
 
@@ -10,17 +11,20 @@ Every project, large or small, moves through the same life cycle. Know where you
 
 ## The life cycle
 
-```mermaid
-flowchart LR
-  R["Requirements<br/>What do we build?"] --> A["Architecture<br/>How do we build it?"]
-  A --> D["Design<br/>What does it look like?"]
-  D --> B["Build<br/>Make it work"]
-  B --> T["Test<br/>Prove it works"]
-  T --> V["Review<br/>Make it good"]
-  V --> S["Release<br/>Ship it"]
-  S --> O["Operate<br/>Keep it running"]
-  O -.->|the client changes something| R
-```
+<LifecycleLoop
+  steps={[
+    { name: 'Requirements' },
+    { name: 'Architecture' },
+    { name: 'Design' },
+    { name: 'Build' },
+    { name: 'Test' },
+    { name: 'Review' },
+    { name: 'Release' },
+    { name: 'Operate' }
+  ]}
+  halves={['Define and build', 'Prove, ship and run']}
+  caption="The loop never ends: what you learn while operating, and every change the client asks for, starts the next round of requirements."
+/>
 
 ## What happens in each step
 

@@ -3,17 +3,18 @@ title: Code Review and Quality
 ---
 
 import { Callout, Tabs } from 'nextra/components'
+import { Flow } from '@/components/Flow'
 
 # Code Review and Quality
 
 Quality is not a phase at the end. It is built in by the author, checked by the pipeline, and confirmed by a teammate.
 
-```mermaid
-flowchart LR
-  A["You<br/>write and test"] --> B["The pipeline<br/>checks every push"]
-  B --> C["A teammate<br/>reviews"]
-  C --> D["Merge"]
-```
+<Flow steps={[
+  { name: 'You', detail: 'write and test' },
+  { name: 'The pipeline', detail: 'checks every push' },
+  { name: 'A teammate', detail: 'reviews', kind: 'gate' },
+  'Merge'
+]} />
 
 ## Before you ask for a review
 

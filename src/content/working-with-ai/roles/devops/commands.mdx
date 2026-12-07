@@ -3,22 +3,23 @@ title: DevOps - Your Commands
 ---
 
 import { Callout, Tabs } from 'nextra/components'
+import { Flow } from '@/components/Flow'
 
 # DevOps: Your Commands
 
 The task loop is the same as a developer's. What changes is what each step reads and what it must show you: the diff, the rollout and the rollback.
 
-```mermaid
-flowchart LR
-  A["Platform document"] --> E["/evaluate"]
-  I["Ticket or incident"] --> E
-  E --> P["/plan"]
-  P -->|you approve| AP["/apply<br/>files only"]
-  AP --> V["/validate"]
-  V --> R["/deployment-review"]
-  R --> PR["/commit and /create-pr"]
-  PR --> PL["Pipeline applies<br/>after the merge"]
-```
+<Flow steps={[
+  { any: ['Platform document', { name: 'Ticket or incident', kind: 'human' }] },
+  '/evaluate',
+  '/plan',
+  { name: 'You approve the plan', kind: 'gate' },
+  { name: '/apply', detail: 'files only' },
+  '/validate',
+  '/deployment-review',
+  '/commit and /create-pr',
+  { name: 'Pipeline applies', detail: 'after the merge' }
+]} />
 
 ## The platform document comes first
 

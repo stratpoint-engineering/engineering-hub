@@ -3,6 +3,7 @@ title: Data Analyst Roadmap
 ---
 
 import { Callout } from 'nextra/components'
+import { Flow } from '@/components/Flow'
 
 # Data Analyst: Roadmap
 
@@ -10,16 +11,14 @@ You turn data into answers people act on: questions, metrics, queries, reports a
 
 **Do this first:** find your level below and open the first link you have not finished.
 
-```mermaid
-flowchart LR
-  L0["I<br/>Intern"]
-  L1["II<br/>Cadet"]
-  L2["III<br/>Engineer"]
-  L3["IV<br/>Senior Engineer"]
-  L4["V<br/>Staff Engineer"]
-  L5["VI<br/>Principal Engineer"]
-  L0 --> L1 --> L2 --> L3 --> L4 --> L5
-```
+<Flow steps={[
+  { name: 'Intern', detail: 'I' },
+  { name: 'Cadet', detail: 'II' },
+  { name: 'Engineer', detail: 'III' },
+  { name: 'Senior Engineer', detail: 'IV' },
+  { name: 'Staff Engineer', detail: 'V' },
+  { name: 'Principal Engineer', detail: 'VI' }
+]} />
 
 ## I Intern
 

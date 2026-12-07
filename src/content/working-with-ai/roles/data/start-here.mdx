@@ -3,6 +3,7 @@ title: Data - Start Here
 ---
 
 import { Callout, Steps, Tabs } from 'nextra/components'
+import { Flow } from '@/components/Flow'
 
 # Data: Start Here
 
@@ -37,13 +38,13 @@ Data engineers make the data correct, fast and recoverable. Data analysts turn i
 
 Your work begins before any code. Every success metric gets an ID, such as `MET-001`, when the business requirements are written. It says what is counted and which data measures it. If nothing records that data, the metric becomes an open question with an owner.
 
-```mermaid
-flowchart LR
-  B["/brd<br/>you define the metrics"] --> P["/prd<br/>the data becomes a requirement"]
-  P --> A["/architect<br/>you review the data model"]
-  A --> T["Data tasks<br/>cite the metric"]
-  T --> E["/evaluate to /validate"]
-```
+<Flow steps={[
+  { name: '/brd', detail: 'you define the metrics' },
+  { name: '/prd', detail: 'the data becomes a requirement' },
+  { name: '/architect', detail: 'you review the data model' },
+  { name: 'Data tasks', detail: 'cite the metric' },
+  '/evaluate to /validate'
+]} />
 
 ## Set up
 

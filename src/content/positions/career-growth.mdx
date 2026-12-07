@@ -3,6 +3,7 @@ title: Career Growth
 ---
 
 import { Callout, Tabs } from 'nextra/components'
+import { Flow } from '@/components/Flow'
 
 # Career Growth
 
@@ -12,14 +13,14 @@ Every engineer has a level, a path and a plan. Your level says what is expected 
 
 ## The levels
 
-```mermaid
-flowchart LR
-  I["I Intern"] --> II["II Cadet"]
-  II --> III["III Engineer"]
-  III --> IV["IV Senior Engineer"]
-  IV --> V["V Staff Engineer"]
-  V --> VI["VI Principal Engineer"]
-```
+<Flow steps={[
+  { name: 'Intern', detail: 'I' },
+  { name: 'Cadet', detail: 'II' },
+  { name: 'Engineer', detail: 'III' },
+  { name: 'Senior Engineer', detail: 'IV' },
+  { name: 'Staff Engineer', detail: 'V' },
+  { name: 'Principal Engineer', detail: 'VI' }
+]} />
 
 | Level | Title | Tech stacks expected | How you work |
 |---|---|---|---|

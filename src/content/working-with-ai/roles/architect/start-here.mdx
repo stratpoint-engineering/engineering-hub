@@ -25,13 +25,14 @@ You decide how the product is built: the architecture, its epics and the platfor
 ## Where you fit
 
 ```mermaid
-flowchart LR
+flowchart TB
   R["BRD and PRD<br/>merged"] --> A["/architect"]
   A --> D["Designer<br/>screens per epic"]
   A --> S["Tech lead<br/>/scaffold"]
   A --> O["DevOps<br/>platform tasks"]
-  S -.->|a decision changes| C["/change-request"]
+  S -.->|a decision changes| C(["/change-request"])
   C -.-> A
+  class C human
 ```
 
 ## Set up

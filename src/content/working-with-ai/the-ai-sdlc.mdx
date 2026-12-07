@@ -3,6 +3,7 @@ title: The AI SDLC
 ---
 
 import { Callout, Steps } from 'nextra/components'
+import { LifecycleLoop } from '@/components/LifecycleLoop'
 
 # The AI SDLC
 
@@ -12,45 +13,56 @@ Start with what you already know. Then see the one thing that changes.
 
 SDLC means software development life cycle: the steps every project goes through, whatever the technology. [How a Project Runs](/engineering/how-a-project-runs) describes it in full.
 
-```mermaid
-flowchart LR
-  R["Requirements<br/>What do we build?"] --> D["Design<br/>How do we build it?"]
-  D --> B["Build<br/>Write it"]
-  B --> T["Test<br/>Does it work?"]
-  T --> V["Review<br/>Is it good?"]
-  V --> S["Release<br/>Ship it"]
-```
+<LifecycleLoop
+  steps={[
+    { name: 'Requirements' },
+    { name: 'Architecture' },
+    { name: 'Design' },
+    { name: 'Build' },
+    { name: 'Test' },
+    { name: 'Review' },
+    { name: 'Release' },
+    { name: 'Operate' }
+  ]}
+  halves={['Define and build', 'Prove, ship and run']}
+/>
 
 You have done these steps on every project, with or without a name for them. **None of them goes away.**
 
 ## The one thing that changes
 
-In each step, someone has to write the first draft: the requirements document, the design, the code, the tests.
+In each step, someone has to write the first draft: the requirements, the architecture, the screens, the code, the tests.
 
 Until now, that was always you. In the AI SDLC, **an AI agent writes the first draft, and you decide whether it is right.**
 
 ```mermaid
 flowchart LR
   subgraph S1["Without AI"]
-    Y1["You write"] --> Y2["A teammate reviews"]
+    Y1(["You write"]) --> Y2{{"A teammate reviews"}}
   end
   subgraph S2["AI SDLC"]
-    A1["You say what is needed"] --> A2["The agent drafts"] --> A3["You check and decide"] --> A4["A teammate reviews"]
+    A1(["You say what is needed"]) --> A2["The agent drafts"] --> A3{{"You check and decide"}} --> A4{{"A teammate reviews"}}
   end
+  class Y1,A1 human
+  class Y2,A3,A4 gate
 ```
 
 That is the whole idea. The AI SDLC is the same life cycle, with an agent drafting at every step and a person deciding at every step.
 
 ## What it looks like, step by step
 
-| Step | Without AI | In the AI SDLC |
-|---|---|---|
-| Requirements | You write them in a document | The agent drafts them from what the client said. You correct them. They are saved in the repository |
-| Design | You draw and decide | The agent proposes options. You choose and record why |
-| Build | You type every line | The agent writes a plan, you approve it, then it writes the code |
-| Test | You write and run the tests | The agent writes and runs them. You decide whether they prove anything |
-| Review | A teammate reviews | An AI review runs first, then a teammate reviews |
-| Release | The pipeline ships it | The pipeline ships it. No change |
+| Step | Without AI | In the AI SDLC | Nexus command |
+|---|---|---|---|
+| Requirements | You write them in a document | The agent drafts them from meetings, notes and client documents. You correct them. They are saved in the repository | `/brd`, `/prd`, `/requirements` |
+| Architecture | You decide and write it up | The agent drafts the architecture. You make every technology choice and record why | `/architect` |
+| Design | You draw every screen | The agent creates screens from the design system, or checks an export. You decide what every screen looks like | `/design`, or a copied export |
+| Build | You type every line | The agent writes a plan, you approve it, then it writes the code | `/scaffold` once per project, then `/evaluate`, `/plan`, `/apply` for every task |
+| Test | You write and run the tests | The agent writes and runs them. You decide whether they prove anything | `/validate` |
+| Review | A teammate reviews | An AI review runs first, then a teammate reviews | `/code-review`, then `/create-pr` |
+| Release | The pipeline ships it | The pipeline ships it after the merge. The agent never deploys | None |
+| Operate | You watch it and fix what breaks | A fix is a task like any other: the same steps, the same review. The agent never changes a live system | `/evaluate` on the ticket |
+
+[Nexus: How We Build](/working-with-ai/how-we-build) shows who runs each command and what it produces.
 
 ## What stays the same
 
@@ -78,12 +90,13 @@ These are the skills senior engineers already use every day. The AI SDLC asks ev
 |---|---|
 | The agent | The AI that reads, plans and writes: Claude Code, OpenCode or Codex |
 | Nexus | A tool and a framework for the AI SDLC workflow. It is **not** the AI. It gives you and the agent the same steps to follow, so every project works the same way |
-| The four steps | Evaluate, Plan, Apply, Validate. Every task goes through them. You will learn them in training |
+| The four steps | Evaluate, Plan, Apply, Validate (EPAV). Every task goes through them, and you approve the plan before any code is written. You will learn them in training |
 
 ```mermaid
 flowchart LR
-  You["You<br/>decide"] <--> N["Nexus<br/>the steps"]
+  You(["You<br/>decide"]) <--> N["Nexus<br/>the steps"]
   N <--> A["The agent<br/>drafts"]
+  class You human
 ```
 
 ## Your path from here

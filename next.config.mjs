@@ -27,6 +27,10 @@ const movedPages = [
 export default withNextra({
   reactStrictMode: true,
   images: { unoptimized: true },
+  // Every ```mermaid block renders through the hub's own component, with the hub's colors.
+  turbopack: {
+    resolveAlias: { '@theguild/remark-mermaid/mermaid': './src/components/Mermaid.jsx' }
+  },
   async redirects() {
     return movedPages.map((r) => ({ ...r, permanent: true }))
   }
