@@ -3,7 +3,6 @@ title: Nexus Roles
 ---
 
 import { Callout } from 'nextra/components'
-import { Flow } from '@/components/Flow'
 
 # Nexus Roles
 
@@ -19,13 +18,13 @@ On a small project one person can hold several roles. Open each one you hold.
 
 ## Which role am I?
 
-<Flow steps={[
-  { name: 'Product', detail: 'what and why' },
-  { name: 'Architect', detail: 'how it is built' },
-  { name: 'Designer', detail: 'the screens' },
-  { name: 'Tech Lead', detail: 'Day 0 and the tasks' },
-  { name: 'Developer, DevOps, Data', detail: 'one task at a time' }
-]} />
+```mermaid
+flowchart LR
+  P["Product<br/>what and why"] --> A["Architect<br/>how it is built"]
+  A --> D["Designer<br/>the screens"]
+  D --> T["Tech Lead<br/>Day 0 and the tasks"]
+  T --> B["Developer, DevOps, Data<br/>one task at a time"]
+```
 
 | If you | Your role is | Open |
 |---|---|---|

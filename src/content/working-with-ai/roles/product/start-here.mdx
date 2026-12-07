@@ -3,7 +3,6 @@ title: Product - Start Here
 ---
 
 import { Callout, Steps, Tabs } from 'nextra/components'
-import { Flow } from '@/components/Flow'
 
 # Product: Start Here
 
@@ -27,10 +26,17 @@ The IDs matter. The architecture, the designs, every task and every test point b
 
 ## Where you fit
 
-<Flow
-  steps={['/brd', '/prd', 'Architect', 'Designer', 'Tech lead: Day 0', 'Developers']}
-  loop={{ when: 'The client changes something', via: '/change-request', to: '/prd' }}
-/>
+```mermaid
+flowchart LR
+  B["/brd"] --> P["/prd"]
+  P --> A["Architect"]
+  A --> D["Designer"]
+  D --> S["Tech lead: Day 0"]
+  S --> T["Developers"]
+  T -.->|the client changes something| C(["/change-request"])
+  C -.-> P
+  class C human
+```
 
 ## Set up
 

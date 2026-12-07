@@ -2,8 +2,6 @@
 title: Security With AI
 ---
 
-import { Flow } from '@/components/Flow'
-
 # Security With AI
 
 Working with an AI agent changes how security is checked, and adds risks of its own. The security concepts every engineer needs, with or without AI, are in [Security](/engineering/security).
@@ -12,13 +10,14 @@ Working with an AI agent changes how security is checked, and adds risks of its 
 
 In Nexus, security is not an extra step. It is built into two steps every task already goes through: `/validate` and `/code-review`.
 
-<Flow steps={[
-  '/apply',
-  { name: '/validate', detail: 'every check, every criterion' },
-  { name: '/code-review', detail: 'security findings' },
-  { name: 'You decide what to fix', kind: 'gate' },
-  '/create-pr'
-]} />
+```mermaid
+flowchart LR
+  A["/apply"] --> V["/validate<br/>every check, every criterion"]
+  V --> C["/code-review<br/>security findings"]
+  C --> G{{"You decide what to fix"}}
+  G --> P["/create-pr"]
+  class G gate
+```
 
 | Command | What it checks for security | What stops the task |
 |---|---|---|

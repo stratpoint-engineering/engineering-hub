@@ -3,7 +3,6 @@ title: The AI SDLC
 ---
 
 import { Callout, Steps } from 'nextra/components'
-import { LifecycleLoop } from '@/components/LifecycleLoop'
 
 # The AI SDLC
 
@@ -13,19 +12,19 @@ Start with what you already know. Then see the one thing that changes.
 
 SDLC means software development life cycle: the steps every project goes through, whatever the technology. [How a Project Runs](/engineering/how-a-project-runs) describes it in full.
 
-<LifecycleLoop
-  steps={[
-    { name: 'Requirements' },
-    { name: 'Architecture' },
-    { name: 'Design' },
-    { name: 'Build' },
-    { name: 'Test' },
-    { name: 'Review' },
-    { name: 'Release' },
-    { name: 'Operate' }
-  ]}
-  halves={['Define and build', 'Prove, ship and run']}
-/>
+```mermaid
+flowchart LR
+  %% hub: loop
+  %% hub: halves Define and build | Prove, ship and run
+  R["Requirements<br/>What do we build?"] --> A["Architecture<br/>How do we build it?"]
+  A --> D["Design<br/>What does it look like?"]
+  D --> B["Build<br/>Make it work"]
+  B --> T["Test<br/>Prove it works"]
+  T --> V["Review<br/>Make it good"]
+  V --> S["Release<br/>Ship it"]
+  S --> O["Operate<br/>Keep it running"]
+  O -.->|the client changes something| R
+```
 
 You have done these steps on every project, with or without a name for them. **None of them goes away.**
 

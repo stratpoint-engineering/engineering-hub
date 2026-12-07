@@ -3,18 +3,17 @@ title: Start Here
 ---
 
 import { Callout } from 'nextra/components'
-import { Flow } from '@/components/Flow'
 
 # Welcome to the Engineering Hub
 
 This is the home of engineering at Stratpoint: how we work, what good looks like in your stack, and how you grow in your position.
 
-<Flow steps={[
-  { name: '1. Engineering at Stratpoint', detail: 'How we work' },
-  { name: '2. Your Position', detail: 'What to learn next' },
-  { name: '3. Your Stack', detail: 'What good looks like' },
-  { name: '4. Working With AI', detail: 'How we build today' }
-]} />
+```mermaid
+flowchart LR
+  A["1. Engineering at Stratpoint<br/>How we work"] --> B["2. Your Position<br/>What to learn next"]
+  B --> C["3. Your Stack<br/>What good looks like"]
+  C --> D["4. Working With AI<br/>How we build today"]
+```
 
 ## Find your position
 
