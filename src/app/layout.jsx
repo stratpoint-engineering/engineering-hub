@@ -17,7 +17,7 @@ export const metadata = {
   title: {
     template: '%s — Stratpoint Engineering Hub'
   },
-  description: 'Stratpoint Engineering Hub — guidelines, golden paths, and best practices for every engineering domain.',
+  description: 'Stratpoint Engineering Hub — how we work, roadmaps and cheat sheets for each position, standards for each stack, and how we build with AI.',
   applicationName: 'Engineering Hub',
   icons: {
     icon: '/stratpoint_icon.svg',

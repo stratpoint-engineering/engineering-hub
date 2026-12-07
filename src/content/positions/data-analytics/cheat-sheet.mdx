@@ -11,7 +11,7 @@ The queries, formulas and patterns you reach for most. SQL is PostgreSQL syntax.
 <Tabs items={['SQL', 'pandas', 'Excel and Sheets', 'Power BI', 'Statistics', 'Metrics', 'Charts', 'Checklist', 'Git']}>
 <Tabs.Tab>
 
-### Query skeleton and execution order
+## Query skeleton and execution order
 
 ```sql
 SELECT region, SUM(amount) AS total
@@ -27,7 +27,7 @@ LIMIT 10;
 Runs in this order: FROM → JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT. That is why WHERE cannot use a SELECT alias or an aggregate.
 
 
-### Filters and conditions
+## Filters and conditions
 
 ```sql
 x IN ('a', 'b')                                  any of a list
@@ -42,7 +42,7 @@ SELECT DISTINCT ON (k) * … ORDER BY k, d DESC    latest row per key
 ```
 
 
-### Joins and set operations
+## Joins and set operations
 
 ```sql
 INNER JOIN                         only matching rows
@@ -58,7 +58,7 @@ INTERSECT EXCEPT                   in both / only in first
 Row count grew after a join? The key is not unique on one side. Check with GROUP BY key HAVING COUNT(*) > 1.
 
 
-### Aggregation
+## Aggregation
 
 ```sql
 COUNT(*)                                         all rows
@@ -73,7 +73,7 @@ STRING_AGG(name, ', ')                           join values in a group
 ```
 
 
-### Window functions
+## Window functions
 
 ```sql
 ROW_NUMBER() OVER (PARTITION BY k ORDER BY d DESC)   1 = latest per key
@@ -81,27 +81,27 @@ RANK() DENSE_RANK()                              ties share a rank: gaps / no ga
 LAG(x) OVER (ORDER BY d)                         previous row; LEAD = next
 SUM(x) OVER (ORDER BY d)                         running total
 SUM(x) OVER (PARTITION BY k)                     group total on every row
-x / SUM(x) OVER ()                               share of grand total
+x::numeric / SUM(x) OVER ()                      share of grand total
 AVG(x) OVER (ORDER BY d ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)   7-row moving average
 NTILE(4) OVER (ORDER BY x)                       quartile buckets
 FIRST_VALUE(x) OVER (PARTITION BY k ORDER BY d)   first value per group
 ```
 
 
-### Patterns you will reuse
+## Patterns you will reuse
 
 ```sql
-<i>-- Deduplicate: keep the latest row per id</i>
+-- Deduplicate: keep the latest row per id
 WITH r AS (
   SELECT *, ROW_NUMBER() OVER (
     PARTITION BY id ORDER BY updated_at DESC) AS rn
   FROM raw_orders)
 SELECT * FROM r WHERE rn = 1;
-<i>-- Top 3 per group: same query, WHERE rn <= 3</i>
+-- Top 3 per group: same query, WHERE rn <= 3
 ```
 
 ```sql
-<i>-- Month-over-month change</i>
+-- Month-over-month change
 SELECT month, rev,
   rev - LAG(rev) OVER (ORDER BY month) AS diff,
   ROUND(100.0 * (rev - LAG(rev) OVER (ORDER BY month))
@@ -110,14 +110,14 @@ FROM monthly_revenue;
 ```
 
 ```sql
-<i>-- Cohort month for every order</i>
+-- Cohort month for every order
 SELECT o.*, DATE_TRUNC('month', MIN(order_date)
   OVER (PARTITION BY customer_id)) AS cohort
 FROM orders o;
 ```
 
 
-### Dates and text
+## Dates and text
 
 ```sql
 DATE_TRUNC('month', ts)            start of the month
@@ -137,7 +137,7 @@ REPLACE(s, 'old', 'new')           substitute
 </Tabs.Tab>
 <Tabs.Tab>
 
-### Load and inspect
+## Load and inspect
 
 ```python
 pd.read_csv('f.csv', parse_dates=['date'])   load with dates
@@ -153,7 +153,7 @@ df.nunique()                                 unique values per column
 ```
 
 
-### Select, filter, transform
+## Select, filter, transform
 
 ```python
 df.loc[df.amount > 100, ['id', 'amount']]        rows by condition, columns by name
@@ -168,7 +168,7 @@ df.nlargest(10, 'amount')                        top 10 rows
 ```
 
 
-### Group, join, reshape
+## Group, join, reshape
 
 ```python
 df.groupby('k').agg(total=('x', 'sum'), n=('id', 'nunique'))   named aggregates
@@ -184,7 +184,7 @@ df.groupby('k')['x'].rank(ascending=False)       rank within group
 ```
 
 
-### Clean, dates, export
+## Clean, dates, export
 
 ```python
 df.drop_duplicates(subset=['id'], keep='last')   dedupe
@@ -202,7 +202,7 @@ df.to_csv('out.csv', index=False)                export
 </Tabs.Tab>
 <Tabs.Tab>
 
-### Formulas
+## Formulas
 
 ```text
 =XLOOKUP(key, keys, values, "not found")     lookup; replaces VLOOKUP
@@ -223,7 +223,7 @@ Excel keys: Ctrl+T make a table · Ctrl+Shift+L filters · F4 lock a reference (
 </Tabs.Tab>
 <Tabs.Tab>
 
-### DAX essentials
+## DAX essentials
 
 ```text
 Total Sales = SUM(Sales[Amount])
@@ -246,7 +246,7 @@ Model rules: star schema · one marked Date table · measures before calculated 
 </Tabs.Tab>
 <Tabs.Tab>
 
-### Quick reference
+## Quick reference
 
 ```text
 Mean vs median                   median when skewed or with outliers
@@ -265,7 +265,7 @@ Simpson's paradox                a trend can reverse when groups are combined: s
 </Tabs.Tab>
 <Tabs.Tab>
 
-### Formulas
+## Formulas
 
 Points are not percent: 10% to 12% is +2 percentage points, and +20%.
 
@@ -273,7 +273,7 @@ Points are not percent: 10% to 12% is +2 percentage points, and +20%.
 </Tabs.Tab>
 <Tabs.Tab>
 
-### Pick the right one
+## Pick the right one
 
 ```text
 Change over time        line
@@ -292,7 +292,7 @@ Dashboard rules: one audience, one question · key number top left · bars start
 </Tabs.Tab>
 <Tabs.Tab>
 
-### Checklist
+## Checklist
 
 - Row counts match the source
 - Keys are unique; joins did not multiply rows
@@ -306,7 +306,7 @@ Dashboard rules: one audience, one question · key number top left · bars start
 </Tabs.Tab>
 <Tabs.Tab>
 
-### For analysts
+## For analysts
 
 ```text
 git pull                          get the latest

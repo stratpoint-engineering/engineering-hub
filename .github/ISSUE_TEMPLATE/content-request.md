@@ -14,4 +14,4 @@ labels: content
 
 ## Suggested location
 
-<!-- e.g. src/content/web/golden-path.mdx -->
+<!-- e.g. src/content/stacks/web/default-stacks.mdx or src/content/positions/web/cheat-sheet.mdx -->

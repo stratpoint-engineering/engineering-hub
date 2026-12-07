@@ -1,14 +1,13 @@
 # Stratpoint Engineering Hub
 
-The central knowledge base for Stratpoint's engineering teams — guidelines, golden paths, best practices, and onboarding guides across all engineering domains.
+The home of engineering at Stratpoint: how we work, a roadmap and cheat sheet for each position by career level, standards for each stack, and how we build with AI agents and Nexus.
 
-## Domains
+## Sections
 
-- **Web** — Frontend standards, golden paths, code review checklists
-- **Mobile** — Flutter and native iOS/Android guidelines
-- **Data** — Data engineering best practices and pipelines
-- **Cloud** — Infrastructure, cloud architecture, and deployment
-- **AI/ML** — AI-assisted development, SDLC framework, model integration
+- **Engineering at Stratpoint** (`src/content/engineering/`) — principles, how a project runs, code review, working with clients
+- **Your Position** (`src/content/positions/`) — a roadmap by career level and a cheat sheet for Web, Mobile, Data Engineering, Data Analytics, Cloud and DevOps
+- **Your Stack** (`src/content/stacks/`) — default stacks, best practices (Nexus rule files) and review checklists for Web, Mobile, Backend, Data, Cloud and AI/ML
+- **Working With AI** (`src/content/working-with-ai/`) — our position on AI, the AI SDLC, training, and a section for each Nexus role
 
 ## Tech Stack
 
@@ -27,7 +26,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Contributing
 
-Each domain has its own section under `src/content/`. Add or update `.mdx` files following the existing structure. All changes go through a PR — no direct pushes to `main`.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for where each kind of page goes. All changes go through a PR — no direct pushes to `main`.
 
 ## Maintainers
 

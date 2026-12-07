@@ -68,15 +68,16 @@ dbt run --select orders
 dbt test --select orders
 dbt build --target staging      # never production from your laptop
 dbt docs generate
+# schema.yml tests: unique, not_null, accepted_values, relationships
+```
 
+```sql
 -- models/orders.sql
 {{ config(materialized='incremental', unique_key='id') }}
 select * from {{ ref('stg_orders') }}
 {% if is_incremental() %}
 where updated_at > (select max(updated_at) from {{ this }})
 {% endif %}
-
-# schema.yml tests: unique, not_null, accepted_values, relationships
 ```
 
 </Tabs.Tab>

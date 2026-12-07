@@ -75,7 +75,7 @@ function isUser(x: unknown): x is User {          // type guard
   return typeof x === 'object' && x !== null && 'id' in x
 }
 
-const value = input as const                       // literal type
+const roles = ['admin', 'user'] as const          // readonly literal types
 // Avoid `any`. Use `unknown` and narrow it.
 ```
 

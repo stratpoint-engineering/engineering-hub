@@ -51,7 +51,12 @@ terraform output
 ```hcl
 terraform {
   required_version = ">= 1.11"
-  backend "s3" { bucket = "tf-state" key = "app/prod.tfstate" region = "ap-southeast-1" use_lockfile = true }
+  backend "s3" {
+    bucket       = "tf-state"
+    key          = "app/prod.tfstate"
+    region       = "ap-southeast-1"
+    use_lockfile = true
+  }
 }
 
 variable "environment" { type = string }
@@ -61,7 +66,10 @@ locals {
   tags = { Environment = var.environment, Owner = "platform", Application = "web" }
 }
 
-module "network" { source = "./modules/network" environment = var.environment }
+module "network" {
+  source      = "./modules/network"
+  environment = var.environment
+}
 
 resource "aws_s3_bucket" "logs" {
   bucket = "${local.name}-logs"

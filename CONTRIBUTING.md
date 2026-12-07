@@ -35,5 +35,5 @@ Follow [Conventional Commits](https://www.conventionalcommits.org):
 ```
 feat(web): add a default stack
 fix(mobile): correct Flutter setup steps
-docs(cloud): update GCP onboarding guide
+docs(cloud): update the Cloud cheat sheet
 ```
