@@ -3,7 +3,6 @@ import { Head } from 'nextra/components'
 import { getPageMap } from 'nextra/page-map'
 import { GeistMono } from 'geist/font/mono'
 import { Inter } from 'next/font/google'
-import AuthButton from '@/components/AuthButton'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -40,7 +39,7 @@ const Logo = () => (
 )
 
 export default async function RootLayout({ children }) {
-  const navbar = <Navbar logo={<Logo />}><AuthButton /></Navbar>
+  const navbar = <Navbar logo={<Logo />} />
   const pageMap = await getPageMap()
 
   return (

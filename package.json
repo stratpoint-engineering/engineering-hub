@@ -12,7 +12,6 @@
     "@theguild/remark-mermaid": "0.3.0",
     "geist": "^1.7.0",
     "next": "^16.1.6",
-    "next-auth": "5.0.0-beta.30",
     "nextra": "^4.6.1",
     "nextra-theme-docs": "^4.6.1",
     "react": "^19.2.4",
